@@ -1,972 +1,3971 @@
+
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
-    <!-- Core SEO Meta Tags -->
-    <title>4O5.com | Los Angeles News, I-405 Traffic Updates, Weather & AI Directory</title>
-    <meta name="description" content="Real-time Los Angeles news, I-405 freeway traffic updates, Southern California weather, and the ultimate directory for AI tools, LA sports, concert tickets, dining, and entertainment.">
-    <meta name="keywords" content="405 freeway, I-405 traffic, 405 highway updates, Los Angeles news, LA traffic, SoCal traffic reports, 4O5.com, LA weather, LA sports, LA dining, LA entertainment, AI gateway">
-    <meta name="author" content="4O5.com">
-    <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://4O5.com/">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!-- Open Graph / Facebook / LinkedIn Meta Tags -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://4O5.com/">
-    <meta property="og:title" content="4O5.com | LA's News, I-405 Traffic & AI Gateway">
-    <meta property="og:description" content="Live Los Angeles news, real-time I-405 freeway updates, weather, and local event tickets, sports, and AI tools directory.">
-    <meta property="og:image" content="https://4O5.com/og-image.jpg">
+<title>4O5.com | Los Angeles Live Traffic, News, Weather & Entertainment</title>
 
-    <!-- Twitter Meta Tags -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:url" content="https://4O5.com/">
-    <meta name="twitter:title" content="4O5.com | Los Angeles News & I-405 Traffic Pulse">
-    <meta name="twitter:description" content="Real-time Southern California updates, I-405 traffic alerts, and the premier LA directory.">
-    <meta name="twitter:image" content="https://4O5.com/og-image.jpg">
+<meta name="description" content="4O5.com is your digital gateway to Southern California. Explore I-405 freeway traffic, Los Angeles news, weather, freeway cameras, sports, entertainment, dining, airport information and artificial intelligence tools.">
+<meta name="keywords" content="4O5.com, 405 freeway, I-405 traffic, Los Angeles, LA news, Southern California, freeway cameras, LA weather, LAX, Hollywood, Beverly Hills, AI tools, LA events">
+<meta name="author" content="4O5.com">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#050914">
 
-    <!-- Structured Schema Markup (Google Search Rich Snippet) -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "WebSite",
-      "name": "4O5.com",
-      "url": "https://4O5.com/",
-      "description": "Los Angeles News, I-405 Freeway Traffic Updates, Weather & Local AI Hub Directory",
-      "publisher": {
-        "@type": "Organization",
-        "name": "4O5.com"
-      }
+<link rel="canonical" href="https://4O5.com/">
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://4O5.com/">
+<meta property="og:title" content="4O5.com — The Future of LA Starts Here">
+<meta property="og:description" content="Traffic. News. Entertainment. Technology. Lifestyle. Your digital gateway to Southern California.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1534190239940-9ba8944ea261?auto=format&fit=crop&w=1600&q=85">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="4O5.com — Southern California Connected">
+<meta name="twitter:description" content="Your Southern California digital command center.">
+<meta name="twitter:image" content="https://images.unsplash.com/photo-1534190239940-9ba8944ea261?auto=format&fit=crop&w=1600&q=85">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "4O5.com",
+  "url": "https://4O5.com/",
+  "description": "Independent Southern California traffic, news, weather, entertainment and technology portal.",
+  "publisher": {
+    "@type": "Organization",
+    "name": "4O5.com"
+  }
+}
+</script>
+
+<!--
+OPTIONAL GOOGLE ANALYTICS
+Insert your Google Analytics installation code here.
+Do not publish passwords or private API keys.
+-->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+<style>
+:root {
+    --bg: #050914;
+    --panel: #0c1425;
+    --panel2: #101c30;
+    --cyan: #35e5ff;
+    --blue: #4285ff;
+    --purple: #a78bfa;
+    --green: #38e6a3;
+    --yellow: #facc15;
+    --text: #f4f7ff;
+    --muted: #a8b7cf;
+    --border: rgba(120,160,220,.19);
+    --shadow: 0 15px 45px rgba(0,0,0,.28);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Inter, Arial, sans-serif;
+    line-height: 1.6;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(circle at 10% 10%, rgba(30,80,190,.12), transparent 35%),
+        radial-gradient(circle at 90% 45%, rgba(120,50,200,.10), transparent 40%);
+    pointer-events: none;
+    z-index: -1;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button, input, select {
+    font: inherit;
+}
+
+button, select {
+    cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid var(--cyan);
+    outline-offset: 4px;
+}
+
+button {
+    color: inherit;
+}
+
+img {
+    max-width: 100%;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.container {
+    width: min(1380px, 94%);
+    margin: auto;
+}
+
+.skip-link {
+    position: absolute;
+    top: -100px;
+    left: 10px;
+    background: white;
+    color: black;
+    padding: 12px;
+    z-index: 1000;
+}
+
+.skip-link:focus {
+    top: 10px;
+}
+
+.topbar {
+    background: #030610;
+    border-bottom: 1px solid var(--border);
+    padding: 10px 0;
+}
+
+.topbar-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 13px;
+}
+
+.top-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.cyan { color: var(--cyan); }
+.green { color: var(--green); }
+.purple { color: var(--purple); }
+.yellow { color: var(--yellow); }
+.muted { color: var(--muted); }
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    display: inline-block;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 12px var(--green);
+}
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(5,9,20,.95);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+}
+
+.navbar {
+    min-height: 76px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo {
+    font-family: Orbitron, Arial, sans-serif;
+    font-size: 29px;
+    font-weight: 900;
+    letter-spacing: -1px;
+    white-space: nowrap;
+}
+
+.logo-o {
+    color: var(--cyan);
+    text-shadow: 0 0 22px rgba(53,229,255,.6);
+}
+
+.logo-com {
+    font-size: .48em;
+    color: var(--muted);
+    letter-spacing: 0;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+nav a:hover {
+    color: var(--cyan);
+}
+
+.menu-button {
+    display: none;
+}
+
+.btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 19px;
+    background: var(--panel2);
+    font-weight: 700;
+    font-size: 14px;
+    transition: .2s;
+}
+
+.btn:hover {
+    border-color: var(--cyan);
+    transform: translateY(-2px);
+}
+
+.btn-primary {
+    background: linear-gradient(120deg, #36dfff, #3478ef);
+    color: #04101d;
+    border: 0;
+}
+
+.btn-outline {
+    background: rgba(8,15,28,.75);
+    border-color: rgba(53,229,255,.5);
+    color: var(--cyan);
+}
+
+.hero {
+    min-height: 650px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    isolation: isolate;
+    background:
+        linear-gradient(180deg, rgba(5,9,20,.28), rgba(5,9,20,.58) 55%, #050914),
+        url('https://images.unsplash.com/photo-1534190239940-9ba8944ea261?auto=format&fit=crop&w=2200&q=85')
+        center center / cover no-repeat,
+        #101c30;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, rgba(24,76,180,.25), transparent, rgba(125,50,210,.18));
+    z-index: -1;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 110px;
+    background: linear-gradient(transparent, var(--bg));
+    z-index: -1;
+}
+
+.hero-content {
+    padding: 75px 0 100px;
+    position: relative;
+}
+
+.eyebrow {
+    color: var(--cyan);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+.hero-brand {
+    font-family: Orbitron, Arial, sans-serif;
+    font-size: clamp(76px, 13vw, 175px);
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -6px;
+    margin: 20px 0;
+    text-shadow: 0 0 40px rgba(70,140,255,.35);
+}
+
+.hero-brand .logo-com {
+    color: white;
+    font-size: .28em;
+}
+
+.hero h1 {
+    font-family: Orbitron, Arial, sans-serif;
+    font-size: clamp(20px, 4vw, 42px);
+    letter-spacing: 1px;
+    margin: 15px 0;
+}
+
+.hero-description {
+    max-width: 780px;
+    margin: 15px auto 28px;
+    color: #d7e5fa;
+    font-size: clamp(16px, 2vw, 20px);
+}
+
+.hero-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.search-panel {
+    max-width: 780px;
+    margin: 35px auto 0;
+    background: rgba(7,15,30,.88);
+    border: 1px solid rgba(53,229,255,.35);
+    padding: 10px;
+    border-radius: 15px;
+    backdrop-filter: blur(16px);
+    box-shadow: 0 0 35px rgba(53,229,255,.08);
+}
+
+.search-row {
+    display: flex;
+    gap: 8px;
+}
+
+.search-row input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    color: white;
+    background: transparent;
+    padding: 12px;
+    font-size: 16px;
+}
+
+.search-options {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 7px;
+    margin-top: 10px;
+}
+
+.search-options button {
+    border: 1px solid var(--border);
+    background: #111c30;
+    border-radius: 7px;
+    padding: 7px 12px;
+    font-size: 12px;
+}
+
+.search-options button:hover {
+    color: var(--cyan);
+    border-color: var(--cyan);
+}
+
+.search-note {
+    color: var(--muted);
+    font-size: 12px;
+    margin: 8px 0 0;
+}
+
+.section {
+    padding: 55px 0;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.section-heading h2 {
+    font-size: clamp(24px, 3vw, 34px);
+    margin: 5px 0;
+    letter-spacing: -.8px;
+}
+
+.section-heading p {
+    margin: 0;
+    color: var(--muted);
+}
+
+.section-tag {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+    color: var(--cyan);
+    text-transform: uppercase;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0,1fr));
+    gap: 16px;
+}
+
+.grid-3 {
+    grid-template-columns: repeat(3,minmax(0,1fr));
+}
+
+.grid-2 {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+}
+
+.card {
+    position: relative;
+    overflow: hidden;
+    padding: 23px;
+    background: linear-gradient(145deg, #101b2e, #0a1120);
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    box-shadow: var(--shadow);
+}
+
+.card:hover {
+    border-color: rgba(53,229,255,.4);
+}
+
+.card h3 {
+    margin: 12px 0 7px;
+    font-size: 18px;
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 14px;
+    margin: 6px 0 15px;
+}
+
+.card-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 47px;
+    height: 47px;
+    background: rgba(53,229,255,.08);
+    color: var(--cyan);
+    border: 1px solid rgba(53,229,255,.16);
+    border-radius: 12px;
+    font-size: 25px;
+}
+
+.quick-card {
+    display: flex;
+    flex-direction: column;
+    min-height: 190px;
+    transition: .2s;
+}
+
+.quick-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 25px rgba(53,229,255,.08);
+}
+
+.quick-card .arrow {
+    color: var(--cyan);
+    margin-top: auto;
+    font-weight: 700;
+    font-size: 13px;
+}
+
+.metric {
+    font-family: Orbitron, Arial, sans-serif;
+    font-size: clamp(25px, 4vw, 40px);
+    font-weight: 800;
+    margin: 12px 0;
+    color: var(--cyan);
+}
+
+.metric-label {
+    font-size: 12px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+}
+
+.panel h3 {
+    margin-top: 0;
+}
+
+.notice {
+    background: rgba(53,229,255,.05);
+    border-left: 3px solid var(--cyan);
+    padding: 12px 16px;
+    border-radius: 5px;
+    color: var(--muted);
+    font-size: 13px;
+    margin: 15px 0;
+}
+
+.traffic-layout {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 20px;
+}
+
+#trafficMap {
+    height: 430px;
+    border-radius: 12px;
+    background: #18253a;
+    z-index: 1;
+}
+
+.map-note {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 12px;
+}
+
+.link-list {
+    display: grid;
+    gap: 9px;
+}
+
+.link-list a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255,255,255,.025);
+    border: 1px solid var(--border);
+    padding: 13px 15px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.link-list a:hover {
+    color: var(--cyan);
+    border-color: var(--cyan);
+}
+
+.link-list a span:last-child {
+    color: var(--cyan);
+}
+
+.forecast-grid {
+    display: grid;
+    grid-template-columns: repeat(7,minmax(0,1fr));
+    gap: 10px;
+}
+
+.forecast-day {
+    text-align: center;
+    padding: 15px 7px;
+    background: #0a1323;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.forecast-icon {
+    font-size: 29px;
+    margin: 7px 0;
+}
+
+.forecast-temp {
+    font-weight: 800;
+    font-size: 16px;
+}
+
+.forecast-low {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.weather-detail {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.weather-main {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 22px;
+}
+
+.weather-main-icon {
+    font-size: 65px;
+}
+
+.weather-temperature {
+    font-family: Orbitron, Arial, sans-serif;
+    font-size: 50px;
+    font-weight: 800;
+}
+
+.source-label {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.news-grid {
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 13px;
+}
+
+.news-source {
+    padding: 18px;
+    border: 1px solid var(--border);
+    background: var(--panel);
+    border-radius: 12px;
+    transition: .2s;
+}
+
+.news-source:hover {
+    border-color: var(--cyan);
+    transform: translateY(-3px);
+}
+
+.news-source strong {
+    display: block;
+    font-size: 17px;
+    margin-bottom: 5px;
+}
+
+.news-source span {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.news-source .read {
+    display: block;
+    color: var(--cyan);
+    font-weight: 700;
+    margin-top: 12px;
+}
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin: 20px 0;
+}
+
+.filter-btn {
+    background: #101a2c;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    border-radius: 30px;
+    padding: 9px 17px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.filter-btn.active {
+    color: #04101d;
+    background: var(--cyan);
+    border-color: var(--cyan);
+}
+
+.directory-search {
+    width: 100%;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    color: white;
+    border-radius: 10px;
+    padding: 14px 17px;
+    font-size: 16px;
+}
+
+.directory-card {
+    display: flex;
+    flex-direction: column;
+    min-height: 235px;
+}
+
+.directory-card .btn {
+    margin-top: auto;
+    align-self: flex-start;
+}
+
+.category-label {
+    color: var(--purple);
+    font-size: 11px;
+    text-transform: uppercase;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+}
+
+.favorite-btn {
+    position: absolute;
+    right: 15px;
+    top: 15px;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 20px;
+    width: 36px;
+    height: 36px;
+    line-height: 1;
+    color: var(--muted);
+}
+
+.favorite-btn.saved {
+    color: var(--yellow);
+}
+
+.directory-card h3 {
+    padding-right: 27px;
+}
+
+.quake-item {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    border-bottom: 1px solid var(--border);
+    padding: 13px 0;
+}
+
+.quake-item:last-child {
+    border-bottom: 0;
+}
+
+.magnitude {
+    flex-shrink: 0;
+    width: 52px;
+    height: 52px;
+    border-radius: 10px;
+    background: rgba(250,204,21,.1);
+    color: var(--yellow);
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+}
+
+.quake-location {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.quake-time {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.network-card {
+    display: flex;
+    flex-direction: column;
+    min-height: 195px;
+    background: linear-gradient(135deg, #101c33, #101126);
+}
+
+.network-card h3 {
+    font-family: Orbitron, Arial, sans-serif;
+    font-size: 18px;
+    color: var(--cyan);
+}
+
+.network-card .btn {
+    margin-top: auto;
+    align-self: flex-start;
+}
+
+.ad-box {
+    border-radius: 16px;
+    padding: 30px;
+    color: #07100d;
+    min-height: 220px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+}
+
+.ad-box h2 {
+    font-size: 34px;
+    margin: 0;
+    font-weight: 900;
+}
+
+.ad-box p {
+    margin: 5px 0 15px;
+    font-weight: 600;
+}
+
+.ad-box .phone {
+    font-size: 25px;
+    font-weight: 900;
+    margin-bottom: 15px;
+}
+
+.ad-green {
+    background: linear-gradient(135deg,#6df8bd,#16c983);
+}
+
+.ad-yellow {
+    background: linear-gradient(135deg,#fff08a,#facc15);
+}
+
+.ad-box .btn {
+    background: #07101c;
+    color: white;
+    border: 0;
+}
+
+footer {
+    background: #030610;
+    border-top: 1px solid var(--border);
+    padding: 45px 0 25px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: 35px;
+}
+
+footer p,
+footer a {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+footer a:hover {
+    color: var(--cyan);
+}
+
+footer h3 {
+    font-size: 15px;
+    color: white;
+}
+
+footer details {
+    margin: 12px 0;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 12px;
+}
+
+footer summary {
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.footer-bottom {
+    margin-top: 30px;
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.back-top {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 90;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    border: 1px solid rgba(53,229,255,.5);
+    background: #101c30;
+    color: var(--cyan);
+    font-size: 23px;
+}
+
+.toast {
+    position: fixed;
+    bottom: 75px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #15243b;
+    border: 1px solid var(--cyan);
+    padding: 12px 20px;
+    border-radius: 10px;
+    z-index: 1000;
+    max-width: 90%;
+    text-align: center;
+    box-shadow: var(--shadow);
+}
+
+.loading {
+    color: var(--muted);
+    padding: 15px 0;
+}
+
+.small {
+    font-size: 12px;
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid var(--border);
+    margin: 22px 0;
+}
+
+@media (max-width: 1100px) {
+    .grid, .news-grid {
+        grid-template-columns: repeat(3,minmax(0,1fr));
     }
-    </script>
 
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: {
-                        brand: {
-                            50: '#eff6ff',
-                            500: '#3b82f6',
-                            600: '#2563eb',
-                            900: '#1e3a8a',
-                            950: '#172554',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <style>
-        .hidden-directory-card {
-            display: none !important;
-        }
-    </style>
+    nav {
+        gap: 12px;
+    }
+
+    .grid-2 {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+}
+
+@media (max-width: 850px) {
+    .menu-button {
+        display: inline-flex;
+    }
+
+    nav {
+        display: none;
+        position: absolute;
+        top: 76px;
+        left: 0;
+        right: 0;
+        padding: 20px;
+        background: #081121;
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    nav.open {
+        display: flex;
+    }
+
+    nav a {
+        padding: 8px;
+    }
+
+    .grid, .grid-3, .news-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    .traffic-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .forecast-grid {
+        grid-template-columns: repeat(4,minmax(0,1fr));
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .hero {
+        min-height: 580px;
+    }
+
+    .desktop-only {
+        display: none;
+    }
+}
+
+@media (max-width: 520px) {
+    .container {
+        width: 92%;
+    }
+
+    .topbar-inner {
+        justify-content: center;
+        font-size: 11px;
+    }
+
+    .hero-brand {
+        letter-spacing: -3px;
+    }
+
+    .hero-content {
+        padding: 55px 0 65px;
+    }
+
+    .hero h1 {
+        font-size: 21px;
+    }
+
+    .eyebrow {
+        letter-spacing: 2px;
+        font-size: 10px;
+    }
+
+    .search-row {
+        flex-direction: column;
+    }
+
+    .grid, .grid-2, .grid-3 {
+        grid-template-columns: 1fr;
+    }
+
+    .quick-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    .quick-card {
+        padding: 15px;
+        min-height: 170px;
+    }
+
+    .quick-card h3 {
+        font-size: 15px;
+    }
+
+    .quick-card p {
+        font-size: 12px;
+    }
+
+    .news-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    .forecast-grid {
+        grid-template-columns: repeat(3,minmax(0,1fr));
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .panel {
+        padding: 17px;
+    }
+
+    .section {
+        padding: 35px 0;
+    }
+
+    #trafficMap {
+        height: 330px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        scroll-behavior: auto !important;
+        transition: none !important;
+        animation: none !important;
+    }
+}
+</style>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col font-sans selection:bg-blue-500 selection:text-white">
 
-    <!-- Top Live Traffic, Weather & Los Angeles Time Ticker Bar -->
-    <div class="bg-blue-950 border-b border-blue-900/50 text-xs py-2 px-4">
-        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-2 text-center md:text-left">
-            <div class="flex flex-col md:flex-row items-center gap-2 md:gap-4 w-full md:w-auto">
-                <span id="trafficTicker" class="flex items-center justify-center gap-1.5 text-amber-400 font-medium w-full md:w-auto">
-                    <i data-lucide="car" class="w-3.5 h-3.5 flex-shrink-0"></i> I-405 North: Flow Normal
-                </span>
-                <span class="text-blue-300 hidden md:inline">|</span>
-                <span id="weatherTicker" class="flex items-center justify-center gap-1.5 text-emerald-400 font-medium w-full md:w-auto">
-                    <i data-lucide="sun" class="w-3.5 h-3.5 flex-shrink-0"></i> Los Angeles: 74°F Sunny
-                </span>
-                <span class="text-blue-300 hidden md:inline">|</span>
-                <span class="flex items-center justify-center gap-1.5 text-cyan-300 font-medium w-full md:w-auto">
-                    <i data-lucide="clock" class="w-3.5 h-3.5 flex-shrink-0"></i> <span id="laClock">--:--:-- --</span> PST
-                </span>
-            </div>
-            <div class="text-slate-400 hidden md:block">
-                <span>The Pulse of LA & AI Innovation</span>
-            </div>
+<body>
+
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<!-- TOP INFORMATION BAR -->
+
+<div class="topbar">
+    <div class="container topbar-inner">
+
+        <div class="top-item cyan">
+            <span class="status-dot"></span>
+            SOUTHERN CALIFORNIA CONNECTED
         </div>
+
+        <div class="top-item">
+            🕒 <span id="laClock">Loading LA time...</span>
+        </div>
+
+        <div class="top-item green">
+            ☀ <span id="weatherTicker">Loading LA weather...</span>
+        </div>
+
+        <a class="top-item yellow" href="https://quickmap.dot.ca.gov/" target="_blank" rel="noopener noreferrer">
+            🚘 Official Traffic Conditions ↗
+        </a>
+
     </div>
+</div>
 
-    <!-- Navigation Header -->
-    <header class="border-b border-slate-800 bg-slate-900/50 backdrop-blur sticky top-0 z-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-            <div class="flex items-center gap-3">
-                <div class="bg-gradient-to-tr from-purple-600 to-indigo-600 text-white font-black text-xl px-3 py-1.5 rounded-lg shadow-lg shadow-purple-500/20 tracking-wider border border-purple-400/50">
-                    4O5<span class="text-purple-200">.com</span>
-                </div>
-                <span class="text-xs uppercase tracking-widest text-slate-400 font-semibold hidden sm:inline-block border-l border-slate-700 pl-3">
-                    LA's News AI Gateway
-                </span>
-            </div>
-            <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
-                <a href="#news" class="hover:text-blue-400 transition-colors">LA News & Weather</a>
-                <a href="#directory" class="hover:text-blue-400 transition-colors">AI & Hub Directory</a>
-                <a href="#legal" class="hover:text-blue-400 transition-colors">Disclaimers</a>
-            </nav>
-            <div class="flex items-center gap-3">
-                <a href="#directory" class="bg-blue-600 hover:bg-blue-500 text-white font-bold px-4 py-2 text-sm rounded-lg transition-all shadow-md shadow-blue-600/20 flex items-center justify-center">
-                    Explore Hub
-                </a>
-            </div>
-        </div>
-    </header>
+<!-- NAVIGATION -->
 
-    <!-- Hero Section -->
-    <section class="relative overflow-hidden py-12 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full text-center">
-        <div class="absolute inset-0 -z-10 flex items-center justify-center opacity-20 pointer-events-none">
-            <div class="w-[500px] h-[500px] bg-blue-600 rounded-full blur-[120px]"></div>
-        </div>
-        
-        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white max-w-4xl mx-auto mb-3">
-            LA's News
-        </h1>
-        <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white max-w-4xl mx-auto mb-4">
-            <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-indigo-400">AI Gateway</span>
-        </h2>
+<header>
+    <div class="container navbar">
 
-        <!-- Featured Brand Badge -->
-        <div class="flex justify-center mb-6">
-            <div class="bg-gradient-to-tr from-purple-600 to-indigo-600 text-white font-black text-2xl sm:text-4xl px-12 py-5 rounded-2xl shadow-xl shadow-purple-500/30 tracking-widest border-2 border-purple-400/70 inline-flex items-center justify-center text-center">
-                4O5<span class="text-purple-200">.com</span>
-            </div>
+        <a href="#" class="logo" aria-label="4O5.com homepage">
+            4<span class="logo-o">O</span>5<span class="logo-com">.com</span>
+        </a>
+
+        <nav id="navigation" aria-label="Main navigation">
+            <a href="#traffic">Traffic</a>
+            <a href="#weather">Weather</a>
+            <a href="#news">LA News</a>
+            <a href="#travel">Travel</a>
+            <a href="#directory">Explore LA</a>
+            <a href="#safety">Alerts</a>
+            <a href="#network">Our Network</a>
+        </nav>
+
+        <button class="btn menu-button" id="menuButton" aria-expanded="false" aria-controls="navigation">
+            ☰ Menu
+        </button>
+
+        <button class="btn btn-outline desktop-only" id="shareButton">
+            Share 4O5
+        </button>
+
+    </div>
+</header>
+
+<!-- FUTURISTIC HERO -->
+
+<section class="hero">
+    <div class="container hero-content">
+
+        <div class="eyebrow">
+            Southern California • Connected
         </div>
-        
-        <!-- Descriptive Subtitle -->
-        <p class="mt-4 text-base sm:text-2xl text-slate-300 max-w-3xl mx-auto leading-relaxed mb-10">
-            Named after the nation's busiest corridor. Real-time Southern California updates combined with the ultimate directory for AI, sports, tickets, dining, and entertainment.
+
+        <div class="hero-brand">
+            4<span class="logo-o">O</span>5<span class="logo-com">.com</span>
+        </div>
+
+        <h1>THE FUTURE OF LA STARTS HERE.</h1>
+
+        <p class="hero-description">
+            Named after Southern California's iconic 405 freeway.
+            Your digital command center for traffic, news, entertainment,
+            technology and the Los Angeles lifestyle.
         </p>
 
-        <!-- Live AI Search Bar Component -->
-        <div class="max-w-2xl mx-auto mb-16">
-            <form id="internetSearchForm" class="flex flex-col sm:flex-row gap-2 p-2 bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl">
-                <div class="flex items-center gap-2 px-3 flex-1">
-                    <i data-lucide="sparkles" class="w-5 h-5 text-blue-400 animate-pulse"></i>
-                    <input type="text" id="directorySearch" placeholder="Ask AI Search (e.g. 'dodgers tickets', 'best steak LA')..." class="w-full bg-transparent border-none focus:outline-none text-slate-100 placeholder-slate-500 text-sm py-2">
-                </div>
-                <button type="submit" id="searchBtn" class="bg-blue-600 hover:bg-blue-500 text-white font-medium px-6 py-3 rounded-xl text-sm transition-all flex items-center justify-center gap-2">
-                    Live AI Search
-                </button>
-            </form>
+        <div class="hero-actions">
+            <a href="#traffic" class="btn btn-primary">
+                🚘 Explore Traffic
+            </a>
+
+            <a href="#directory" class="btn btn-outline">
+                Discover Los Angeles
+            </a>
         </div>
 
-        <!-- LA Live Feed Directly Under Search (8 FULL FEEDS) -->
-        <div id="news" class="max-w-4xl mx-auto text-left space-y-6 pt-4 border-t border-slate-800/80">
-            <div class="flex items-center justify-between border-b border-slate-800 pb-4">
-                <h2 class="text-lg font-bold text-white flex items-center gap-2">
-                    <i data-lucide="radio" class="w-5 h-5 text-blue-400 animate-pulse"></i> LA Live Feed
-                </h2>
-                <div class="flex items-center gap-2">
-                    <button onclick="fetchLiveNews()" class="text-xs bg-slate-800 hover:bg-slate-700 text-slate-300 px-2.5 py-1 rounded-lg border border-slate-700 transition-all flex items-center gap-1">
-                        <i data-lucide="refresh-cw" class="w-3 h-3"></i> Refresh Feed
-                    </button>
-                    <span class="text-xs text-emerald-400 bg-emerald-950/50 border border-emerald-800/50 px-2 py-0.5 rounded-full flex items-center gap-1">
-                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Live Sync
-                    </span>
-                </div>
-            </div>
+        <form class="search-panel" id="searchForm">
 
-            <!-- Container where 8 live headlines are dynamically rendered -->
-            <div id="liveNewsContainer" class="space-y-3">
-                <!-- Loaded dynamically by JavaScript -->
-            </div>
-        </div>
-    </section>
+            <div class="search-row">
+                <input
+                    id="mainSearch"
+                    type="search"
+                    aria-label="Search Los Angeles or the internet"
+                    placeholder="Search LA, restaurants, events, traffic and more..."
+                    required
+                >
 
-    <!-- Main Grid Section (Hub Directory) -->
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 w-full flex-grow">
-        <div id="directory" class="space-y-6">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-slate-800 pb-4 gap-4">
-                <h2 class="text-lg font-bold text-white flex items-center gap-2">
-                    <i data-lucide="cpu" class="w-5 h-5 text-indigo-400"></i> AI Hub Directory & Feeds
-                </h2>
-                <div class="flex flex-wrap gap-2 text-xs">
-                    <button type="button" onclick="filterCategory('all')" id="btn-all" class="bg-blue-600 text-white px-3 py-1.5 rounded-lg font-medium transition-colors">All</button>
-                    <button type="button" onclick="filterCategory('sports')" id="btn-sports" class="bg-slate-900 border border-slate-800 text-slate-300 hover:bg-slate-800 px-3 py-1.5 rounded-lg font-medium transition-colors">Sports</button>
-                    <button type="button" onclick="filterCategory('tickets')" id="btn-tickets" class="bg-slate-900 border border-slate-800 text-slate-300 hover:bg-slate-800 px-3 py-1.5 rounded-lg font-medium transition-colors">Tickets</button>
-                    <button type="button" onclick="filterCategory('dining')" id="btn-dining" class="bg-slate-900 border border-slate-800 text-slate-300 hover:bg-slate-800 px-3 py-1.5 rounded-lg font-medium transition-colors">Dining</button>
-                    <button type="button" onclick="filterCategory('entertainment')" id="btn-entertainment" class="bg-slate-900 border border-slate-800 text-slate-300 hover:bg-slate-800 px-3 py-1.5 rounded-lg font-medium transition-colors">Entertainment</button>
-                    <button type="button" onclick="filterCategory('general')" id="btn-general" class="bg-slate-900 border border-slate-800 text-slate-300 hover:bg-slate-800 px-3 py-1.5 rounded-lg font-medium transition-colors">AI & Legal</button>
-                </div>
-            </div>
-
-            <!-- Directory Grid -->
-            <div id="toolGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                <!-- Sports Card -->
-                <div class="tool-card bg-slate-900/60 border border-slate-800 rounded-xl p-5 flex flex-col justify-between hover:border-amber-500/50 transition-all group" data-category="sports" data-keywords="sports dodgers lakers la rams clippers kings baseball basketball football game score">
-                    <div>
-                        <div class="flex items-center justify-between mb-3">
-                            <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-amber-950 text-amber-300 border border-amber-800/50">LA Sports Live</span>
-                            <span class="text-xs text-emerald-400 font-medium">Verified Active</span>
-                        </div>
-                        <h3 class="text-base font-bold text-white group-hover:text-amber-400 transition-colors">SoCal Teams & Schedules</h3>
-                        <p class="text-xs text-slate-400 mt-2 leading-relaxed">Live game updates, scores, and schedules for the Los Angeles Dodgers, LA Rams, and regional sports leagues.</p>
-                    </div>
-                    <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between">
-                        <span class="text-xs text-slate-500">mlb.com / therams.com</span>
-                        <a href="https://www.mlb.com/dodgers" target="_blank" class="text-xs font-semibold text-amber-400 hover:text-amber-300 flex items-center gap-1">
-                            Visit Site <i data-lucide="external-link" class="w-3 h-3"></i>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Tickets Card -->
-                <div class="tool-card bg-slate-900/60 border border-slate-800 rounded-xl p-5 flex flex-col justify-between hover:border-rose-500/50 transition-all group" data-category="tickets" data-keywords="tickets events sporting events concerts theater passes stubhub ticketmaster buy show">
-                    <div>
-                        <div class="flex items-center justify-between mb-3">
-                            <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-rose-950 text-rose-300 border border-rose-800/50">Tickets & Events</span>
-                            <span class="text-xs text-emerald-400 font-medium">Verified Active</span>
-                        </div>
-                        <h3 class="text-base font-bold text-white group-hover:text-rose-400 transition-colors">LA Event Tickets Hub</h3>
-                        <p class="text-xs text-slate-400 mt-2 leading-relaxed">Secure tickets for all Los Angeles sporting events, concert tours, theater productions, and venue passes across Southern California.</p>
-                    </div>
-                    <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between">
-                        <span class="text-xs text-slate-500">ticketmaster.com</span>
-                        <a href="https://www.ticketmaster.com" target="_blank" class="text-xs font-semibold text-rose-400 hover:text-rose-300 flex items-center gap-1">
-                            Get Tickets <i data-lucide="external-link" class="w-3 h-3"></i>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Dining Cards -->
-                <div class="tool-card bg-slate-900/60 border border-slate-800 rounded-xl p-5 flex flex-col justify-between hover:border-orange-500/50 transition-all group" data-category="dining" data-keywords="resy restaurant reservations guides hot spots dining food">
-                    <div>
-                        <div class="flex items-center justify-between mb-3">
-                            <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-orange-950 text-orange-300 border border-orange-800/50">Dining</span>
-                            <span class="text-xs text-emerald-400 font-medium">Verified Active</span>
-                        </div>
-                        <h3 class="text-base font-bold text-white group-hover:text-orange-400 transition-colors">Resy LA</h3>
-                        <p class="text-xs text-slate-400 mt-2 leading-relaxed">Curated restaurant reservations, guides, and hot spots.</p>
-                    </div>
-                    <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between">
-                        <span class="text-xs text-slate-500">resy.com</span>
-                        <a href="https://resy.com" target="_blank" class="text-xs font-semibold text-orange-400 hover:text-orange-300 flex items-center gap-1">
-                            Visit Site <i data-lucide="external-link" class="w-3 h-3"></i>
-                        </a>
-                    </div>
-                </div>
-
-                <div class="tool-card bg-slate-900/60 border border-slate-800 rounded-xl p-5 flex flex-col justify-between hover:border-orange-500/50 transition-all group" data-category="dining" data-keywords="opentable global restaurant reservation review network dining food">
-                    <div>
-                        <div class="flex items-center justify-between mb-3">
-                            <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-orange-950 text-orange-300 border border-orange-800/50">Dining</span>
-                            <span class="text-xs text-emerald-400 font-medium">Verified Active</span>
-                        </div>
-                        <h3 class="text-base font-bold text-white group-hover:text-orange-400 transition-colors">OpenTable LA</h3>
-                        <p class="text-xs text-slate-400 mt-2 leading-relaxed">Global restaurant reservation and review network.</p>
-                    </div>
-                    <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between">
-                        <span class="text-xs text-slate-500">opentable.com</span>
-                        <a href="https://www.opentable.com" target="_blank" class="text-xs font-semibold text-orange-400 hover:text-orange-300 flex items-center gap-1">
-                            Visit Site <i data-lucide="external-link" class="w-3 h-3"></i>
-                        </a>
-                    </div>
-                </div>
-
-                <div class="tool-card bg-slate-900/60 border border-slate-800 rounded-xl p-5 flex flex-col justify-between hover:border-orange-500/50 transition-all group" data-category="dining" data-keywords="eater essential dining city guides news food culture">
-                    <div>
-                        <div class="flex items-center justify-between mb-3">
-                            <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-orange-950 text-orange-300 border border-orange-800/50">Dining</span>
-                            <span class="text-xs text-emerald-400 font-medium">Verified Active</span>
-                        </div>
-                        <h3 class="text-base font-bold text-white group-hover:text-orange-400 transition-colors">Eater LA</h3>
-                        <p class="text-xs text-slate-400 mt-2 leading-relaxed">Essential dining city guides, news, and food culture.</p>
-                    </div>
-                    <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between">
-                        <span class="text-xs text-slate-500">la.eater.com</span>
-                        <a href="https://la.eater.com" target="_blank" class="text-xs font-semibold text-orange-400 hover:text-orange-300 flex items-center gap-1">
-                            Visit Site <i data-lucide="external-link" class="w-3 h-3"></i>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Entertainment Cards -->
-                <div class="tool-card bg-slate-900/60 border border-slate-800 rounded-xl p-5 flex flex-col justify-between hover:border-cyan-500/50 transition-all group" data-category="entertainment" data-keywords="discover los angeles comprehensive guides local events neighborhoods attractions">
-                    <div>
-                        <div class="flex items-center justify-between mb-3">
-                            <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-cyan-950 text-cyan-300 border border-cyan-800/50">Entertainment</span>
-                            <span class="text-xs text-emerald-400 font-medium">Verified Active</span>
-                        </div>
-                        <h3 class="text-base font-bold text-white group-hover:text-cyan-400 transition-colors">Discover Los Angeles</h3>
-                        <p class="text-xs text-slate-400 mt-2 leading-relaxed">Comprehensive guides to local events, neighborhoods, and attractions.</p>
-                    </div>
-                    <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between">
-                        <span class="text-xs text-slate-500">discoverlosangeles.com</span>
-                        <a href="https://www.discoverlosangeles.com" target="_blank" class="text-xs font-semibold text-cyan-400 hover:text-cyan-300 flex items-center gap-1">
-                            Visit Site <i data-lucide="external-link" class="w-3 h-3"></i>
-                        </a>
-                    </div>
-                </div>
-
-                <div class="tool-card bg-slate-900/60 border border-slate-800 rounded-xl p-5 flex flex-col justify-between hover:border-cyan-500/50 transition-all group" data-category="entertainment" data-keywords="ticketmaster tickets concerts sports theater family events">
-                    <div>
-                        <div class="flex items-center justify-between mb-3">
-                            <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-cyan-950 text-cyan-300 border border-cyan-800/50">Entertainment</span>
-                            <span class="text-xs text-emerald-400 font-medium">Verified Active</span>
-                        </div>
-                        <h3 class="text-base font-bold text-white group-hover:text-cyan-400 transition-colors">Ticketmaster LA</h3>
-                        <p class="text-xs text-slate-400 mt-2 leading-relaxed">Tickets for concerts, sports, theater, and family events.</p>
-                    </div>
-                    <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between">
-                        <span class="text-xs text-slate-500">ticketmaster.com</span>
-                        <a href="https://www.ticketmaster.com" target="_blank" class="text-xs font-semibold text-cyan-400 hover:text-cyan-300 flex items-center gap-1">
-                            Visit Site <i data-lucide="external-link" class="w-3 h-3"></i>
-                        </a>
-                    </div>
-                </div>
-
-                <div class="tool-card bg-slate-900/60 border border-slate-800 rounded-xl p-5 flex flex-col justify-between hover:border-cyan-500/50 transition-all group" data-category="entertainment" data-keywords="live nation concert tours music festivals venue listings">
-                    <div>
-                        <div class="flex items-center justify-between mb-3">
-                            <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-cyan-950 text-cyan-300 border border-cyan-800/50">Entertainment</span>
-                            <span class="text-xs text-emerald-400 font-medium">Verified Active</span>
-                        </div>
-                        <h3 class="text-base font-bold text-white group-hover:text-cyan-400 transition-colors">Live Nation LA</h3>
-                        <p class="text-xs text-slate-400 mt-2 leading-relaxed">Concert tours, music festivals, and venue listings across Southern California.</p>
-                    </div>
-                    <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between">
-                        <span class="text-xs text-slate-500">livenation.com</span>
-                        <a href="https://www.livenation.com" target="_blank" class="text-xs font-semibold text-cyan-400 hover:text-cyan-300 flex items-center gap-1">
-                            Visit Site <i data-lucide="external-link" class="w-3 h-3"></i>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- General AI Options -->
-                <div class="tool-card bg-slate-900/60 border border-slate-800 rounded-xl p-5 flex flex-col justify-between hover:border-blue-500/50 transition-all group" data-category="general" data-keywords="openai gpt-4o general ai free option chatbot model language">
-                    <div>
-                        <div class="flex items-center justify-between mb-3">
-                            <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-blue-950 text-blue-300 border border-blue-800/50">General AI • Free Option</span>
-                            <span class="text-xs text-emerald-400 font-medium">Verified Active</span>
-                        </div>
-                        <h3 class="text-base font-bold text-white group-hover:text-blue-400 transition-colors">OpenAI</h3>
-                        <p class="text-xs text-slate-400 mt-2 leading-relaxed">Pioneering general artificial intelligence models including GPT-4o, structured reasoning tools, and developer APIs with free web tiers.</p>
-                    </div>
-                    <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between">
-                        <span class="text-xs text-slate-500">openai.com</span>
-                        <a href="https://openai.com" target="_blank" class="text-xs font-semibold text-blue-400 hover:text-blue-300 flex items-center gap-1">
-                            Visit Site <i data-lucide="external-link" class="w-3 h-3"></i>
-                        </a>
-                    </div>
-                </div>
-
-                <div class="tool-card bg-slate-900/60 border border-slate-800 rounded-xl p-5 flex flex-col justify-between hover:border-emerald-500/50 transition-all group" data-category="general" data-keywords="chatgpt openai conversational assistant free ai chatbot model legal free ai options">
-                    <div>
-                        <div class="flex items-center justify-between mb-3">
-                            <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-emerald-950 text-emerald-300 border border-emerald-800/50">Legal Free AI Option</span>
-                            <span class="text-xs text-emerald-400 font-medium">Verified Active</span>
-                        </div>
-                        <h3 class="text-base font-bold text-white group-hover:text-emerald-400 transition-colors">ChatGPT</h3>
-                        <p class="text-xs text-slate-400 mt-2 leading-relaxed">Advanced conversational assistant powered by state-of-the-art GPT models for writing, analysis, coding, and general tasks.</p>
-                    </div>
-                    <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between">
-                        <span class="text-xs text-slate-500">chatgpt.com</span>
-                        <a href="https://chatgpt.com" target="_blank" class="text-xs font-semibold text-emerald-400 hover:text-emerald-300 flex items-center gap-1">
-                            Visit Site <i data-lucide="external-link" class="w-3 h-3"></i>
-                        </a>
-                    </div>
-                </div>
-
-                <div class="tool-card bg-slate-900/60 border border-slate-800 rounded-xl p-5 flex flex-col justify-between hover:border-purple-500/50 transition-all group" data-category="general" data-keywords="gemini google free tier multimodal assistant search writing data analysis">
-                    <div>
-                        <div class="flex items-center justify-between mb-3">
-                            <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-purple-950 text-purple-300 border border-purple-800/50">Legal Free AI Option</span>
-                            <span class="text-xs text-emerald-400 font-medium">Verified Active</span>
-                        </div>
-                        <h3 class="text-base font-bold text-white group-hover:text-purple-400 transition-colors">Google Gemini</h3>
-                        <p class="text-xs text-slate-400 mt-2 leading-relaxed">Multimodal assistant integrated with Google search, writing capabilities, and data analysis.</p>
-                    </div>
-                    <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between">
-                        <span class="text-xs text-slate-500">gemini.google.com</span>
-                        <a href="https://gemini.google.com" target="_blank" class="text-xs font-semibold text-purple-400 hover:text-purple-300 flex items-center gap-1">
-                            Visit Site <i data-lucide="external-link" class="w-3 h-3"></i>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Got News? Green Box -->
-                <div class="tool-card bg-emerald-500 border-2 border-black rounded-xl p-6 flex flex-col justify-between text-black shadow-lg group" data-category="general" data-keywords="got news submit news tips text call contact">
-                    <div>
-                        <h3 class="text-2xl font-black uppercase tracking-wide text-black mb-1">Got News?</h3>
-                        <p class="text-xs font-bold uppercase tracking-wider text-black/80">Submit Tips & Updates</p>
-                    </div>
-                    
-                    <div class="mt-8 pt-4 border-t border-black/20 flex items-center justify-between">
-                        <span class="text-lg font-black tracking-tight text-black">480-269-2272</span>
-                        <a href="tel:4802692272" class="text-xs font-black bg-black text-white px-4 py-2 rounded-lg hover:bg-slate-800 transition-colors flex items-center gap-1.5 shadow-md">
-                            Text Now <i data-lucide="message-square" class="w-3.5 h-3.5"></i>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Your Ad Here Yellow Box (Last Position) -->
-                <div class="tool-card bg-yellow-400 border-2 border-black rounded-xl p-6 flex flex-col justify-between text-black shadow-lg group" data-category="general" data-keywords="advertise ad space 4o5 text call contact">
-                    <div>
-                        <h3 class="text-2xl font-black uppercase tracking-wide text-black mb-1">Your Ad Here</h3>
-                        <p class="text-xs font-bold uppercase tracking-wider text-black/70">Prime 4O5.com Space</p>
-                    </div>
-                    
-                    <div class="mt-8 pt-4 border-t border-black/20 flex items-center justify-between">
-                        <span class="text-lg font-black tracking-tight text-black">480-269-2272</span>
-                        <a href="tel:4802692272" class="text-xs font-black bg-black text-white px-4 py-2 rounded-lg hover:bg-slate-800 transition-colors flex items-center gap-1.5 shadow-md">
-                            Call Now <i data-lucide="phone" class="w-3.5 h-3.5"></i>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </main>
-
-    <!-- Clean Footer with Admin Portal Link -->
-    <footer id="legal" class="bg-slate-900 border-t border-slate-800 py-8 px-4 text-xs text-slate-500 mt-auto">
-        <div class="max-w-7xl mx-auto flex flex-col gap-6">
-            <div class="flex flex-col md:flex-row justify-between items-center gap-4 text-center md:text-left">
-                <div>
-                    <p class="text-slate-400 font-medium">4O5.com &copy; 2026. All rights reserved.</p>
-                    <p class="mt-1">Independent Los Angeles local directory & news portal. All brand names belong to their respective owners.</p>
-                </div>
-                <div class="flex items-center gap-4 text-slate-400">
-                    <a href="#news" class="hover:text-blue-400 transition-colors">News</a>
-                    <a href="#directory" class="hover:text-blue-400 transition-colors">Directory</a>
-                    <a href="#legal" class="hover:text-blue-400 transition-colors">Privacy & Terms</a>
-                </div>
-            </div>
-
-            <!-- Admin Access Link Area -->
-            <div class="border-t border-slate-800/80 pt-4 flex justify-between items-center bg-slate-950/50 p-3 rounded-xl">
-                <span class="text-slate-600 text-[11px]">System Status: Operational</span>
-                <button onclick="openAdminModal()" class="bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white px-3 py-1 rounded-lg border border-slate-700 transition-all flex items-center gap-1.5 text-xs font-semibold">
-                    <i data-lucide="lock" class="w-3.5 h-3.5 text-blue-400"></i> Admin Portal
-                </button>
-            </div>
-        </div>
-    </footer>
-
-    <!-- Admin Portal Modal -->
-    <div id="adminModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 max-w-5xl w-full shadow-2xl relative max-h-[85vh] flex flex-col">
-            <button onclick="closeAdminModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white">
-                <i data-lucide="x" class="w-5 h-5"></i>
-            </button>
-            
-            <div class="flex items-center gap-2 mb-4">
-                <div class="p-2 bg-blue-500/10 border border-blue-500/30 rounded-lg text-blue-400">
-                    <i data-lucide="shield-check" class="w-5 h-5"></i>
-                </div>
-                <div>
-                    <h3 class="text-lg font-bold text-white">4O5 Admin Hub</h3>
-                    <p class="text-xs text-slate-400">Global Visitor Analytics & Cloud Tracking</p>
-                </div>
-            </div>
-
-            <!-- Login Form -->
-            <div id="adminLoginForm" class="space-y-4 my-auto">
-                <p class="text-xs text-slate-400">Enter your administrator access code (`la405`) to view global visitor logs.</p>
-                <div>
-                    <label class="block text-xs font-medium text-slate-300 mb-1">Passcode</label>
-                    <input type="password" id="adminPassword" placeholder="Enter password..." class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-blue-400">
-                </div>
-                <p id="adminError" class="text-xs text-rose-400 hidden flex items-center gap-1">
-                    <i data-lucide="alert-circle" class="w-3.5 h-3.5"></i> Invalid admin password.
-                </p>
-                <button onclick="authenticateAdmin()" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-2.5 rounded-xl text-sm transition-all">
-                    Unlock Dashboard
+                <button class="btn btn-primary" type="submit">
+                    Search Web
                 </button>
             </div>
 
-            <!-- Unlocked Admin View with Cumulative Table Log -->
-            <div id="adminDashboard" class="hidden space-y-4 overflow-y-auto pr-1">
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                    <div class="bg-slate-950 border border-slate-800 rounded-lg p-3 text-center">
-                        <div class="text-xs text-slate-500 mb-1">Total Hits</div>
-                        <div id="liveHitCounter" class="text-lg font-bold text-blue-400 animate-pulse">1</div>
-                    </div>
-                    <div class="bg-slate-950 border border-slate-800 rounded-lg p-3 text-center">
-                        <div class="text-xs text-slate-500 mb-1">Global Visitors</div>
-                        <div id="totalApiHits" class="text-lg font-bold text-indigo-400">1</div>
-                    </div>
-                    <div class="bg-slate-950 border border-slate-800 rounded-lg p-3 text-center">
-                        <div class="text-xs text-slate-500 mb-1">Cloud Sync</div>
-                        <div id="cloudStatusBadge" class="text-lg font-bold text-teal-400">Syncing...</div>
-                    </div>
-                    <div class="bg-slate-950 border border-slate-800 rounded-lg p-3 text-center">
-                        <div class="text-xs text-slate-500 mb-1">Status</div>
-                        <div class="text-lg font-bold text-emerald-400">Live Active</div>
-                    </div>
-                </div>
-
-                <!-- Cumulative Activity Table Sorted Ascending -->
-                <div class="border border-slate-800 rounded-xl overflow-hidden mt-4">
-                    <div class="bg-slate-800/50 px-4 py-2 border-b border-slate-800 flex justify-between items-center">
-                        <h4 class="text-sm font-bold text-slate-200">Global Visitor Log (Ascending Order)</h4>
-                        <span class="text-[10px] text-slate-500 uppercase tracking-wider"># / Date / Time / IP / City / State / Country</span>
-                    </div>
-                    <div class="overflow-x-auto max-h-64">
-                        <table class="w-full text-xs text-left text-slate-400">
-                            <thead class="text-[10px] text-slate-500 uppercase bg-slate-950 border-b border-slate-800 sticky top-0">
-                                <tr>
-                                    <th class="px-3 py-2">#</th>
-                                    <th class="px-3 py-2">Date</th>
-                                    <th class="px-3 py-2">Time</th>
-                                    <th class="px-3 py-2">IP Address</th>
-                                    <th class="px-3 py-2">City</th>
-                                    <th class="px-3 py-2">State</th>
-                                    <th class="px-3 py-2">Country</th>
-                                    <th class="px-3 py-2">Status</th>
-                                </tr>
-                            </thead>
-                            <tbody class="divide-y divide-slate-800/50" id="visitorLogBody">
-                                <tr>
-                                    <td class="px-3 py-2 text-slate-500 font-mono">1</td>
-                                    <td class="px-3 py-2 text-slate-300">Active</td>
-                                    <td class="px-3 py-2 text-slate-300">Live</td>
-                                    <td class="px-3 py-2 text-blue-400 font-mono">Detecting...</td>
-                                    <td class="px-3 py-2 text-slate-200">Los Angeles</td>
-                                    <td class="px-3 py-2 text-slate-200">CA</td>
-                                    <td class="px-3 py-2 text-slate-300 uppercase">US</td>
-                                    <td class="px-3 py-2"><span class="text-emerald-400">OK</span></td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-
-                <div class="mt-4 flex justify-between items-center">
-                     <button onclick="resetVisitorCounter()" class="text-xs bg-rose-950 hover:bg-rose-900 text-rose-300 border border-rose-800 px-3 py-1.5 rounded-lg transition-colors flex items-center gap-1">
-                         <i data-lucide="rotate-ccw" class="w-3 h-3"></i> Clear Global Cloud Logs
-                     </button>
-                     <button onclick="logoutAdmin()" class="text-xs text-slate-500 hover:text-white border border-slate-700 px-3 py-1.5 rounded-lg transition-colors">
-                         Lock Session
-                     </button>
-                </div>
+            <div class="search-options">
+                <button type="button" data-search="chatgpt">✦ Ask ChatGPT</button>
+                <button type="button" data-search="perplexity">✦ Perplexity</button>
+                <button type="button" data-search="gemini">✦ Gemini</button>
+                <button type="button" data-search="directory">Search Directory</button>
             </div>
+
+            <p class="search-note">
+                Search the web or open your preferred AI service.
+                External AI services may require an account.
+            </p>
+
+        </form>
+
+    </div>
+</section>
+
+<main id="main">
+
+<!-- QUICK ACCESS DASHBOARD -->
+
+<section class="section" id="dashboard">
+    <div class="container">
+
+        <div class="section-heading">
+            <div>
+                <div class="section-tag">01 / Command Center</div>
+                <h2>Los Angeles at Your Fingertips</h2>
+                <p>Everything you need to navigate Southern California.</p>
+            </div>
+        </div>
+
+        <div class="grid quick-grid">
+
+            <a class="card quick-card" href="#traffic">
+                <span class="card-icon">🚘</span>
+                <h3>405 Traffic Center</h3>
+                <p>Freeway conditions, incidents and closures.</p>
+                <span class="arrow">Explore traffic →</span>
+            </a>
+
+            <a class="card quick-card" href="#weather">
+                <span class="card-icon">🌤️</span>
+                <h3>LA Weather</h3>
+                <p>Current weather and seven-day forecast.</p>
+                <span class="arrow">View forecast →</span>
+            </a>
+
+            <a class="card quick-card" href="#news">
+                <span class="card-icon">📰</span>
+                <h3>Los Angeles News</h3>
+                <p>Connect with local newsrooms.</p>
+                <span class="arrow">Latest news →</span>
+            </a>
+
+            <a class="card quick-card" href="#travel">
+                <span class="card-icon">✈️</span>
+                <h3>LAX Airport</h3>
+                <p>Flight status and airport information.</p>
+                <span class="arrow">Travel center →</span>
+            </a>
+
+            <a class="card quick-card" href="#safety">
+                <span class="card-icon">📡</span>
+                <h3>Earthquake Monitor</h3>
+                <p>Recent USGS earthquake reports.</p>
+                <span class="arrow">View activity →</span>
+            </a>
+
+            <a class="card quick-card" href="#wildfire">
+                <span class="card-icon">🔥</span>
+                <h3>Emergency Alerts</h3>
+                <p>Wildfires and official safety resources.</p>
+                <span class="arrow">Official alerts →</span>
+            </a>
+
+            <a class="card quick-card" href="#sports">
+                <span class="card-icon">🏆</span>
+                <h3>LA Sports</h3>
+                <p>Teams, schedules and game results.</p>
+                <span class="arrow">Explore sports →</span>
+            </a>
+
+            <a class="card quick-card" href="#weekend">
+                <span class="card-icon">🎟️</span>
+                <h3>Weekend Planner</h3>
+                <p>Concerts, festivals and local events.</p>
+                <span class="arrow">Plan your weekend →</span>
+            </a>
+
+            <a class="card quick-card" href="https://GasLocate.com" target="_blank" rel="noopener noreferrer">
+                <span class="card-icon">⛽</span>
+                <h3>Find Gas</h3>
+                <p>Explore nearby fueling options.</p>
+                <span class="arrow">GasLocate.com ↗</span>
+            </a>
+
+            <a class="card quick-card" href="#beaches">
+                <span class="card-icon">🌴</span>
+                <h3>LA Beaches</h3>
+                <p>Coastal conditions and beach resources.</p>
+                <span class="arrow">Explore the coast →</span>
+            </a>
+
+            <a class="card quick-card" href="#ai">
+                <span class="card-icon">✦</span>
+                <h3>AI Gateway</h3>
+                <p>Discover artificial intelligence tools.</p>
+                <span class="arrow">Explore AI →</span>
+            </a>
+
+            <a class="card quick-card" href="#favorites">
+                <span class="card-icon">⭐</span>
+                <h3>My LA Dashboard</h3>
+                <p>Your saved resources. No registration.</p>
+                <span class="arrow">My favorites →</span>
+            </a>
+
         </div>
     </div>
+</section>
 
-    <script>
-        // --- 8 LIVE LOS ANGELES NEWS FEED ITEMS ---
-        const sampleNews = [
-            {
-                title: "Dodgers Secure Big Victory as Mid-Season Pennant Race Heats Up",
-                source: "LA Times Sports",
-                category: "Sports",
-                time: "12 mins ago",
-                icon: "trophy",
-                url: "https://www.mlb.com/dodgers",
-                bgColor: "bg-blue-950/40",
-                borderColor: "border-blue-800/50",
-                hoverBorder: "hover:border-blue-500/70",
-                iconColor: "text-blue-300",
-                iconBg: "bg-blue-900/50",
-                tagBg: "bg-blue-900/80 text-blue-200 border-blue-700/50"
-            },
-            {
-                title: "I-405 Express Lanes Construction Update Announced for Weekend Traffic",
-                source: "Caltrans District 7",
-                category: "Traffic",
-                time: "28 mins ago",
-                icon: "car",
-                url: "https://quickmap.dot.ca.gov/",
-                bgColor: "bg-amber-950/40",
-                borderColor: "border-amber-800/50",
-                hoverBorder: "hover:border-amber-500/70",
-                iconColor: "text-amber-300",
-                iconBg: "bg-amber-900/50",
-                tagBg: "bg-amber-900/80 text-amber-200 border-amber-700/50"
-            },
-            {
-                title: "New Hollywood Rooftop Culinary Experience Opens to Rave Reviews",
-                source: "Eater LA",
-                category: "Dining",
-                time: "45 mins ago",
-                icon: "utensils",
-                url: "https://la.eater.com",
-                bgColor: "bg-orange-950/40",
-                borderColor: "border-orange-800/50",
-                hoverBorder: "hover:border-orange-500/70",
-                iconColor: "text-orange-300",
-                iconBg: "bg-orange-900/50",
-                tagBg: "bg-orange-900/80 text-orange-200 border-orange-700/50"
-            },
-            {
-                title: "LA Rams Announce Open Training Camp Dates at SoFi Stadium Complex",
-                source: "Rams Newsroom",
-                category: "Sports",
-                time: "1 hr ago",
-                icon: "trophy",
-                url: "https://www.therams.com",
-                bgColor: "bg-indigo-950/40",
-                borderColor: "border-indigo-800/50",
-                hoverBorder: "hover:border-indigo-500/70",
-                iconColor: "text-indigo-300",
-                iconBg: "bg-indigo-900/50",
-                tagBg: "bg-indigo-900/80 text-indigo-200 border-indigo-700/50"
-            },
-            {
-                title: "SoFi Stadium to Host Massive Summer Music Festival Lineup",
-                source: "LA Music Hub",
-                category: "Concerts",
-                time: "2 hrs ago",
-                icon: "ticket",
-                url: "https://www.sofistadium.com",
-                bgColor: "bg-purple-950/40",
-                borderColor: "border-purple-800/50",
-                hoverBorder: "hover:border-purple-500/70",
-                iconColor: "text-purple-300",
-                iconBg: "bg-purple-900/50",
-                tagBg: "bg-purple-900/80 text-purple-200 border-purple-700/50"
-            },
-            {
-                title: "Crypto.com Arena Upgrades Unveiled Ahead of Upcoming Season",
-                source: "Downtown News",
-                category: "Entertainment",
-                time: "3 hrs ago",
-                icon: "sparkles",
-                url: "https://www.cryptoarena.com",
-                bgColor: "bg-teal-950/40",
-                borderColor: "border-teal-800/50",
-                hoverBorder: "hover:border-teal-500/70",
-                iconColor: "text-teal-300",
-                iconBg: "bg-teal-900/50",
-                tagBg: "bg-teal-900/80 text-teal-200 border-teal-700/50"
-            },
-            {
-                title: "Santa Monica Pier Summer Concert Series Returns This Weekend",
-                source: "Westside Pulse",
-                category: "Events",
-                time: "4 hrs ago",
-                icon: "music",
-                url: "https://www.santamonicapier.org",
-                bgColor: "bg-rose-950/40",
-                borderColor: "border-rose-800/50",
-                hoverBorder: "hover:border-rose-500/70",
-                iconColor: "text-rose-300",
-                iconBg: "bg-rose-900/50",
-                tagBg: "bg-rose-900/80 text-rose-200 border-rose-700/50"
-            },
-            {
-                title: "LAX Airport Reports Smooth Terminal Operations & New AI Security Gates",
-                source: "LAWA Aviation News",
-                category: "Travel",
-                time: "5 hrs ago",
-                icon: "plane",
-                url: "https://www.flylax.com",
-                bgColor: "bg-sky-950/40",
-                borderColor: "border-sky-800/50",
-                hoverBorder: "hover:border-sky-500/70",
-                iconColor: "text-sky-300",
-                iconBg: "bg-sky-900/50",
-                tagBg: "bg-sky-900/80 text-sky-200 border-sky-700/50"
-            }
-        ];
+<!-- LIVE METRICS -->
 
-        // --- RENDER NEWS ---
-        function renderNews(articles) {
-            const container = document.getElementById('liveNewsContainer');
-            if (!container) return;
-            
-            container.innerHTML = '';
-            
-            articles.forEach(article => {
-                const item = document.createElement('a');
-                item.href = article.url;
-                item.target = "_blank";
-                item.rel = "noopener noreferrer";
-                item.className = `block ${article.bgColor} border ${article.borderColor} p-3.5 rounded-xl ${article.hoverBorder} transition-all duration-200 flex items-start gap-3.5 group shadow-sm backdrop-blur-sm no-underline`;
-                
-                item.innerHTML = `
-                    <div class="p-2.5 ${article.iconBg} rounded-xl ${article.iconColor} group-hover:scale-105 transition-transform flex-shrink-0 mt-0.5 border border-slate-700/40">
-                        <i data-lucide="${article.icon}" class="w-4 h-4"></i>
-                    </div>
-                    <div class="flex-1">
-                        <div class="flex items-center gap-2 mb-1">
-                            <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md border ${article.tagBg}">
-                                ${article.category}
-                            </span>
-                            <span class="text-[11px] text-slate-400 font-medium">${article.source}</span>
-                            <span class="text-slate-600">&bull;</span>
-                            <span class="text-[11px] text-slate-500">${article.time}</span>
-                        </div>
-                        <h4 class="text-sm font-bold text-slate-100 group-hover:text-blue-300 transition-colors leading-snug flex items-center gap-1.5">
-                            ${article.title} <i data-lucide="external-link" class="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition-opacity text-blue-400 flex-shrink-0"></i>
-                        </h4>
-                    </div>
-                `;
-                container.appendChild(item);
-            });
+<section class="section">
+    <div class="container grid">
 
-            if (window.lucide) lucide.createIcons();
+        <div class="card">
+            <div class="metric-label">Los Angeles Time</div>
+            <div class="metric" id="metricTime">--:--</div>
+            <p id="laDate">Pacific Time</p>
+        </div>
+
+        <div class="card">
+            <div class="metric-label">Current LA Temperature</div>
+            <div class="metric" id="metricTemperature">--°F</div>
+            <p id="metricWeather">Awaiting weather data</p>
+        </div>
+
+        <div class="card">
+            <div class="metric-label">Regional Earthquakes</div>
+            <div class="metric" id="metricQuakes">--</div>
+            <p>Magnitude 2.5+ during the past 24 hours in the monitored Southern California area.</p>
+        </div>
+
+        <div class="card">
+            <div class="metric-label">4O5 Access</div>
+            <div class="metric green">FREE</div>
+            <p>No 4O5 account required. External services may charge fees.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- TRAFFIC COMMAND CENTER -->
+
+<section class="section" id="traffic">
+    <div class="container">
+
+        <div class="section-heading">
+            <div>
+                <div class="section-tag">02 / Transportation</div>
+                <h2>The 405 Traffic Command Center</h2>
+                <p>Navigate the freeway that inspired our name.</p>
+            </div>
+
+            <a class="btn btn-primary" href="https://quickmap.dot.ca.gov/" target="_blank" rel="noopener noreferrer">
+                Open Live Caltrans Map ↗
+            </a>
+        </div>
+
+        <div class="traffic-layout">
+
+            <div class="panel">
+                <h3>Southern California Freeway Map</h3>
+
+                <div id="trafficMap" aria-label="Interactive Southern California reference map"></div>
+
+                <p class="map-note">
+                    Interactive reference map with key locations along the 405 corridor.
+                    This map does not display live traffic speeds.
+                    Use Caltrans QuickMap for current traffic, incidents and cameras.
+                </p>
+
+                <div class="hero-actions">
+                    <button class="btn btn-outline" id="locateButton">
+                        📍 Find My Location
+                    </button>
+
+                    <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Interstate+405+Los+Angeles" target="_blank" rel="noopener noreferrer">
+                        Open Google Maps ↗
+                    </a>
+                </div>
+
+                <p id="locationStatus" class="small muted" aria-live="polite"></p>
+            </div>
+
+            <div class="panel">
+                <h3>Official Traffic Resources</h3>
+
+                <div class="link-list">
+
+                    <a href="https://quickmap.dot.ca.gov/" target="_blank" rel="noopener noreferrer">
+                        Caltrans Live Traffic Map <span>↗</span>
+                    </a>
+
+                    <a href="https://quickmap.dot.ca.gov/" target="_blank" rel="noopener noreferrer">
+                        Freeway Cameras — Camera Layer <span>↗</span>
+                    </a>
+
+                    <a href="https://roads.dot.ca.gov/" target="_blank" rel="noopener noreferrer">
+                        Highway Road Conditions <span>↗</span>
+                    </a>
+
+                    <a href="https://cad.chp.ca.gov/Traffic.aspx" target="_blank" rel="noopener noreferrer">
+                        CHP Traffic Incidents <span>↗</span>
+                    </a>
+
+                    <a href="https://dot.ca.gov/caltrans-near-me/district-7" target="_blank" rel="noopener noreferrer">
+                        Caltrans Los Angeles District 7 <span>↗</span>
+                    </a>
+
+                    <a href="https://www.metro.net/" target="_blank" rel="noopener noreferrer">
+                        LA Metro Transit <span>↗</span>
+                    </a>
+
+                    <a href="https://www.metrolinktrains.com/" target="_blank" rel="noopener noreferrer">
+                        Metrolink Rail <span>↗</span>
+                    </a>
+
+                    <a href="https://www.waze.com/live-map/" target="_blank" rel="noopener noreferrer">
+                        Waze Live Map <span>↗</span>
+                    </a>
+
+                    <a href="https://www.metroexpresslanes.net/" target="_blank" rel="noopener noreferrer">
+                        Metro ExpressLanes <span>↗</span>
+                    </a>
+
+                </div>
+
+                <div class="notice">
+                    Always check official road conditions before traveling.
+                    Never operate this website while driving.
+                </div>
+            </div>
+
+        </div>
+
+        <div class="grid grid-3" style="margin-top:20px">
+
+            <div class="card">
+                <span class="card-icon">📍</span>
+                <h3>GPS0.com</h3>
+                <p>Explore GPS utilities and location-sharing tools.</p>
+                <a class="btn btn-outline" href="https://GPS0.com" target="_blank" rel="noopener noreferrer">Open GPS0.com ↗</a>
+            </div>
+
+            <div class="card">
+                <span class="card-icon">🕒</span>
+                <h3>ArriveTime.com</h3>
+                <p>Explore arrival-time and travel coordination tools.</p>
+                <a class="btn btn-outline" href="https://ArriveTime.com" target="_blank" rel="noopener noreferrer">Open ArriveTime.com ↗</a>
+            </div>
+
+            <div class="card">
+                <span class="card-icon">🧭</span>
+                <h3>4ETA.com</h3>
+                <p>Explore estimated arrival-time resources.</p>
+                <a class="btn btn-outline" href="https://4ETA.com" target="_blank" rel="noopener noreferrer">Open 4ETA.com ↗</a>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- WEATHER CENTER -->
+
+<section class="section" id="weather">
+    <div class="container">
+
+        <div class="section-heading">
+            <div>
+                <div class="section-tag">03 / Weather Intelligence</div>
+                <h2>Los Angeles Weather Center</h2>
+                <p>Automatically refreshed weather and forecasts.</p>
+            </div>
+
+            <button class="btn btn-outline" id="refreshWeather">
+                ↻ Refresh Weather
+            </button>
+        </div>
+
+        <div class="panel">
+
+            <div class="weather-main">
+                <div class="weather-main-icon" id="weatherIcon">🌤️</div>
+
+                <div>
+                    <div class="weather-temperature" id="currentTemperature">--°F</div>
+                    <div id="currentCondition">Loading weather...</div>
+                    <div class="weather-detail" id="weatherDetails"></div>
+                </div>
+            </div>
+
+            <div id="forecastGrid" class="forecast-grid">
+                <p class="loading">Loading seven-day forecast...</p>
+            </div>
+
+            <p id="weatherStatus" class="source-label" aria-live="polite"></p>
+
+            <p class="source-label">
+                Weather data provided by
+                <a class="cyan" href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a>.
+                Conditions represent central Los Angeles.
+            </p>
+
+            <a class="btn" href="https://www.weather.gov/lox/" target="_blank" rel="noopener noreferrer">
+                National Weather Service Los Angeles ↗
+            </a>
+
+        </div>
+    </div>
+</section>
+
+<!-- NEWS CENTER -->
+
+<section class="section" id="news">
+    <div class="container">
+
+        <div class="section-heading">
+            <div>
+                <div class="section-tag">04 / The Pulse of LA</div>
+                <h2>Los Angeles News Center</h2>
+                <p>Read current headlines directly from established news publishers.</p>
+            </div>
+
+            <a class="btn btn-primary" href="https://news.google.com/search?q=Los%20Angeles&hl=en-US&gl=US&ceid=US%3Aen" target="_blank" rel="noopener noreferrer">
+                Latest LA Headlines ↗
+            </a>
+        </div>
+
+        <div class="news-grid">
+
+            <a class="news-source" href="https://www.latimes.com/" target="_blank" rel="noopener noreferrer">
+                <strong>Los Angeles Times</strong>
+                <span>Local news, politics, business and culture.</span>
+                <span class="read">Read latest news ↗</span>
+            </a>
+
+            <a class="news-source" href="https://abc7.com/" target="_blank" rel="noopener noreferrer">
+                <strong>ABC7 Los Angeles</strong>
+                <span>Breaking news and regional coverage.</span>
+                <span class="read">Read latest news ↗</span>
+            </a>
+
+            <a class="news-source" href="https://ktla.com/" target="_blank" rel="noopener noreferrer">
+                <strong>KTLA 5</strong>
+                <span>Southern California news and weather.</span>
+                <span class="read">Read latest news ↗</span>
+            </a>
+
+            <a class="news-source" href="https://www.nbclosangeles.com/" target="_blank" rel="noopener noreferrer">
+                <strong>NBC Los Angeles</strong>
+                <span>Local stories, weather and investigations.</span>
+                <span class="read">Read latest news ↗</span>
+            </a>
+
+            <a class="news-source" href="https://www.cbsnews.com/losangeles/" target="_blank" rel="noopener noreferrer">
+                <strong>CBS Los Angeles</strong>
+                <span>Regional headlines and video reports.</span>
+                <span class="read">Read latest news ↗</span>
+            </a>
+
+            <a class="news-source" href="https://www.foxla.com/" target="_blank" rel="noopener noreferrer">
+                <strong>FOX 11 Los Angeles</strong>
+                <span>Local news and breaking developments.</span>
+                <span class="read">Read latest news ↗</span>
+            </a>
+
+            <a class="news-source" href="https://laist.com/" target="_blank" rel="noopener noreferrer">
+                <strong>LAist</strong>
+                <span>Community reporting and public affairs.</span>
+                <span class="read">Read latest news ↗</span>
+            </a>
+
+            <a class="news-source" href="https://www.dailynews.com/" target="_blank" rel="noopener noreferrer">
+                <strong>Los Angeles Daily News</strong>
+                <span>San Fernando Valley and LA coverage.</span>
+                <span class="read">Read latest news ↗</span>
+            </a>
+
+        </div>
+
+        <div class="notice">
+            4O5.com is an independent directory. Headlines are available
+            directly from publishers. Some publishers may require subscriptions.
+            We do not display fabricated or simulated breaking news.
+        </div>
+
+    </div>
+</section>
+
+<!-- AIRPORT AND TRAVEL -->
+
+<section class="section" id="travel">
+    <div class="container">
+
+        <div class="section-heading">
+            <div>
+                <div class="section-tag">05 / Travel Connected</div>
+                <h2>LAX & Southern California Travel</h2>
+                <p>Airport information, flights, transportation and travel planning.</p>
+            </div>
+        </div>
+
+        <div class="grid grid-3">
+
+            <div class="card">
+                <span class="card-icon">✈️</span>
+                <h3>Los Angeles International Airport</h3>
+                <p>Official LAX flight information, terminals, parking and passenger services.</p>
+                <div class="link-list">
+                    <a href="https://www.flylax.com/" target="_blank" rel="noopener noreferrer">Official LAX Website <span>↗</span></a>
+                    <a href="https://www.flightaware.com/live/airport/KLAX" target="_blank" rel="noopener noreferrer">Flight Tracking <span>↗</span></a>
+                    <a href="https://www.flylax.com/flyaway-bus" target="_blank" rel="noopener noreferrer">LAX FlyAway Bus <span>↗</span></a>
+                </div>
+            </div>
+
+            <div class="card">
+                <span class="card-icon">🛫</span>
+                <h3>Regional Airports</h3>
+                <p>Additional airport options across Southern California.</p>
+                <div class="link-list">
+                    <a href="https://www.hollywoodburbankairport.com/" target="_blank" rel="noopener noreferrer">Hollywood Burbank <span>↗</span></a>
+                    <a href="https://www.ocair.com/" target="_blank" rel="noopener noreferrer">John Wayne Airport <span>↗</span></a>
+                    <a href="https://www.longbeach.gov/lgb/" target="_blank" rel="noopener noreferrer">Long Beach Airport <span>↗</span></a>
+                    <a href="https://www.flyontario.com/" target="_blank" rel="noopener noreferrer">Ontario International <span>↗</span></a>
+                </div>
+            </div>
+
+            <div class="card">
+                <span class="card-icon">🧳</span>
+                <h3>Travel Resources</h3>
+                <p>Plan your next Southern California adventure.</p>
+                <div class="link-list">
+                    <a href="https://www.discoverlosangeles.com/" target="_blank" rel="noopener noreferrer">Discover Los Angeles <span>↗</span></a>
+                    <a href="https://www.visitcalifornia.com/" target="_blank" rel="noopener noreferrer">Visit California <span>↗</span></a>
+                    <a href="https://www.google.com/travel/flights" target="_blank" rel="noopener noreferrer">Compare Flights <span>↗</span></a>
+                    <a href="https://www.tsa.gov/travel" target="_blank" rel="noopener noreferrer">TSA Travel Information <span>↗</span></a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- SPORTS -->
+
+<section class="section" id="sports">
+    <div class="container">
+
+        <div class="section-heading">
+            <div>
+                <div class="section-tag">06 / Game Day</div>
+                <h2>Los Angeles Sports Center</h2>
+                <p>Official teams, schedules, scores and ticket information.</p>
+            </div>
+
+            <a class="btn btn-outline" href="https://www.espn.com/" target="_blank" rel="noopener noreferrer">
+                Sports Scores ↗
+            </a>
+        </div>
+
+        <div class="grid quick-grid" id="sportsGrid"></div>
+
+    </div>
+</section>
+
+<!-- EVENTS AND FREE ATTRACTIONS -->
+
+<section class="section" id="weekend">
+    <div class="container">
+
+        <div class="section-heading">
+            <div>
+                <div class="section-tag">07 / Experience Southern California</div>
+                <h2>Your LA Weekend Planner</h2>
+                <p>Discover events, concerts, attractions and free experiences.</p>
+            </div>
+        </div>
+
+        <div class="grid grid-3">
+
+            <div class="card">
+                <span class="card-icon">🎤</span>
+                <h3>Concerts & Entertainment</h3>
+                <div class="link-list">
+                    <a href="https://www.ticketmaster.com/" target="_blank" rel="noopener noreferrer">Ticketmaster <span>↗</span></a>
+                    <a href="https://www.livenation.com/" target="_blank" rel="noopener noreferrer">Live Nation <span>↗</span></a>
+                    <a href="https://www.hollywoodbowl.com/" target="_blank" rel="noopener noreferrer">Hollywood Bowl <span>↗</span></a>
+                    <a href="https://www.sofistadium.com/" target="_blank" rel="noopener noreferrer">SoFi Stadium <span>↗</span></a>
+                    <a href="https://www.cryptoarena.com/" target="_blank" rel="noopener noreferrer">Crypto.com Arena <span>↗</span></a>
+                </div>
+            </div>
+
+            <div class="card">
+                <span class="card-icon">🎉</span>
+                <h3>What's Happening in LA</h3>
+                <div class="link-list">
+                    <a href="https://www.discoverlosangeles.com/events" target="_blank" rel="noopener noreferrer">LA Events Calendar <span>↗</span></a>
+                    <a href="https://www.timeout.com/los-angeles" target="_blank" rel="noopener noreferrer">Time Out Los Angeles <span>↗</span></a>
+                    <a href="https://www.eventbrite.com/d/ca--los-angeles/events/" target="_blank" rel="noopener noreferrer">Eventbrite LA <span>↗</span></a>
+                    <a href="https://www.meetup.com/" target="_blank" rel="noopener noreferrer">Meetup Events <span>↗</span></a>
+                </div>
+            </div>
+
+            <div class="card">
+                <span class="card-icon">🌞</span>
+                <h3>Free Things to Do</h3>
+                <p>Explore attractions offering free admission or free public access. Parking and reservations may cost extra.</p>
+                <div class="link-list">
+                    <a href="https://griffithobservatory.org/" target="_blank" rel="noopener noreferrer">Griffith Observatory <span>↗</span></a>
+                    <a href="https://www.getty.edu/visit/" target="_blank" rel="noopener noreferrer">The Getty <span>↗</span></a>
+                    <a href="https://www.thebroad.org/" target="_blank" rel="noopener noreferrer">The Broad Museum <span>↗</span></a>
+                    <a href="https://www.santamonicapier.org/" target="_blank" rel="noopener noreferrer">Santa Monica Pier <span>↗</span></a>
+                    <a href="https://www.discoverlosangeles.com/" target="_blank" rel="noopener noreferrer">More LA Attractions <span>↗</span></a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- BEACH CENTER -->
+
+<section class="section" id="beaches">
+    <div class="container">
+
+        <div class="section-heading">
+            <div>
+                <div class="section-tag">08 / Coastal California</div>
+                <h2>Beaches, Surf & Coastal Conditions</h2>
+                <p>Plan your day along the Southern California coastline.</p>
+            </div>
+        </div>
+
+        <div class="grid grid-3">
+
+            <div class="card">
+                <span class="card-icon">🌊</span>
+                <h3>Beach Conditions</h3>
+                <div class="link-list">
+                    <a href="https://beaches.lacounty.gov/" target="_blank" rel="noopener noreferrer">LA County Beaches <span>↗</span></a>
+                    <a href="https://publichealth.lacounty.gov/phcommon/public/eh/water_quality/beach_grades.cfm" target="_blank" rel="noopener noreferrer">Beach Water Quality <span>↗</span></a>
+                    <a href="https://tidesandcurrents.noaa.gov/" target="_blank" rel="noopener noreferrer">NOAA Tides & Currents <span>↗</span></a>
+                </div>
+            </div>
+
+            <div class="card">
+                <span class="card-icon">🏄</span>
+                <h3>Surf & Ocean</h3>
+                <div class="link-list">
+                    <a href="https://www.surfline.com/" target="_blank" rel="noopener noreferrer">Surfline Forecasts <span>↗</span></a>
+                    <a href="https://www.weather.gov/lox/" target="_blank" rel="noopener noreferrer">Coastal Weather Alerts <span>↗</span></a>
+                    <a href="https://www.ndbc.noaa.gov/" target="_blank" rel="noopener noreferrer">NOAA Marine Buoys <span>↗</span></a>
+                </div>
+            </div>
+
+            <div class="card">
+                <span class="card-icon">🌴</span>
+                <h3>Explore the Coast</h3>
+                <div class="link-list">
+                    <a href="https://www.santamonica.com/" target="_blank" rel="noopener noreferrer">Santa Monica <span>↗</span></a>
+                    <a href="https://www.malibucity.org/" target="_blank" rel="noopener noreferrer">Malibu <span>↗</span></a>
+                    <a href="https://www.visitlongbeach.com/" target="_blank" rel="noopener noreferrer">Long Beach <span>↗</span></a>
+                    <a href="https://www.visitnewportbeach.com/" target="_blank" rel="noopener noreferrer">Newport Beach <span>↗</span></a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- EARTHQUAKE AND EMERGENCY CENTER -->
+
+<section class="section" id="safety">
+    <div class="container">
+
+        <div class="section-heading">
+            <div>
+                <div class="section-tag">09 / Regional Awareness</div>
+                <h2>Southern California Safety Center</h2>
+                <p>Earthquake information and official emergency resources.</p>
+            </div>
+
+            <button class="btn btn-outline" id="refreshQuakes">
+                ↻ Refresh Earthquakes
+            </button>
+        </div>
+
+        <div class="grid grid-2">
+
+            <div class="panel">
+
+                <h3>📡 Recent Earthquakes</h3>
+
+                <p class="muted small">
+                    USGS reports, magnitude 2.5 and greater,
+                    within the monitored Southern California region,
+                    during the past 24 hours.
+                </p>
+
+                <div id="quakeList" aria-live="polite">
+                    <p class="loading">Loading earthquake reports...</p>
+                </div>
+
+                <p id="quakeStatus" class="source-label"></p>
+
+                <a class="btn" href="https://earthquake.usgs.gov/earthquakes/map/" target="_blank" rel="noopener noreferrer">
+                    USGS Earthquake Map ↗
+                </a>
+
+            </div>
+
+            <div class="panel" id="wildfire">
+
+                <h3>🔥 Wildfires & Emergency Alerts</h3>
+
+                <div class="link-list">
+
+                    <a href="https://www.fire.ca.gov/incidents" target="_blank" rel="noopener noreferrer">
+                        CAL FIRE Current Incidents <span>↗</span>
+                    </a>
+
+                    <a href="https://www.watchduty.org/" target="_blank" rel="noopener noreferrer">
+                        Watch Duty Wildfire Information <span>↗</span>
+                    </a>
+
+                    <a href="https://emergency.lacity.gov/" target="_blank" rel="noopener noreferrer">
+                        LA Emergency Management <span>↗</span>
+                    </a>
+
+                    <a href="https://ready.lacounty.gov/" target="_blank" rel="noopener noreferrer">
+                        Ready LA County <span>↗</span>
+                    </a>
+
+                    <a href="https://www.weather.gov/lox/" target="_blank" rel="noopener noreferrer">
+                        National Weather Service Alerts <span>↗</span>
+                    </a>
+
+                    <a href="https://www.airnow.gov/" target="_blank" rel="noopener noreferrer">
+                        Air Quality & Smoke Conditions <span>↗</span>
+                    </a>
+
+                    <a href="https://earthquake.ca.gov/" target="_blank" rel="noopener noreferrer">
+                        California Earthquake Warning <span>↗</span>
+                    </a>
+
+                </div>
+
+                <div class="notice">
+                    This website is not an emergency notification system.
+                    Follow official evacuation orders and emergency instructions.
+                    Call 911 for immediate emergencies.
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- AI GATEWAY -->
+
+<section class="section" id="ai">
+    <div class="container">
+
+        <div class="section-heading">
+            <div>
+                <div class="section-tag">10 / Artificial Intelligence</div>
+                <h2>The AI Gateway</h2>
+                <p>Explore leading artificial intelligence platforms from one destination.</p>
+            </div>
+        </div>
+
+        <div class="grid grid-3">
+
+            <div class="card">
+                <span class="card-icon">✦</span>
+                <h3>ChatGPT</h3>
+                <p>Conversational AI for research, writing, planning, coding and everyday questions.</p>
+                <a class="btn btn-outline" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">Open ChatGPT ↗</a>
+            </div>
+
+            <div class="card">
+                <span class="card-icon">✧</span>
+                <h3>Google Gemini</h3>
+                <p>AI assistance for creative projects, research and productivity.</p>
+                <a class="btn btn-outline" href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">Open Gemini ↗</a>
+            </div>
+
+            <div class="card">
+                <span class="card-icon">⌕</span>
+                <h3>Perplexity</h3>
+                <p>AI-powered research and web search with source references.</p>
+                <a class="btn btn-outline" href="https://www.perplexity.ai/" target="_blank" rel="noopener noreferrer">Open Perplexity ↗</a>
+            </div>
+
+            <div class="card">
+                <span class="card-icon">✺</span>
+                <h3>Claude</h3>
+                <p>AI assistance for writing, reasoning and document analysis.</p>
+                <a class="btn btn-outline" href="https://claude.ai/" target="_blank" rel="noopener noreferrer">Open Claude ↗</a>
+            </div>
+
+            <div class="card">
+                <span class="card-icon">◈</span>
+                <h3>Microsoft Copilot</h3>
+                <p>AI-powered assistance for everyday productivity and information.</p>
+                <a class="btn btn-outline" href="https://copilot.microsoft.com/" target="_blank" rel="noopener noreferrer">Open Copilot ↗</a>
+            </div>
+
+            <div class="card">
+                <span class="card-icon">⚡</span>
+                <h3>OpenAI</h3>
+                <p>Explore artificial intelligence research, products and developer resources.</p>
+                <a class="btn btn-outline" href="https://openai.com/" target="_blank" rel="noopener noreferrer">Explore OpenAI ↗</a>
+            </div>
+
+        </div>
+
+        <p class="source-label">
+            Independent directory of third-party AI services.
+            Availability, registration requirements and pricing vary.
+            AI-generated information may contain errors.
+        </p>
+
+    </div>
+</section>
+
+<!-- SEARCHABLE DIRECTORY -->
+
+<section class="section" id="directory">
+    <div class="container">
+
+        <div class="section-heading">
+            <div>
+                <div class="section-tag">11 / Discover More</div>
+                <h2>The Ultimate LA Directory</h2>
+                <p>Find your favorite Southern California resources.</p>
+            </div>
+        </div>
+
+        <input
+            type="search"
+            id="directorySearch"
+            class="directory-search"
+            placeholder="Search restaurants, sports, AI, entertainment, shopping..."
+            aria-label="Search the resource directory"
+        >
+
+        <div class="filters" id="directoryFilters">
+
+            <button class="filter-btn active" data-category="all">All Resources</button>
+            <button class="filter-btn" data-category="sports">Sports</button>
+            <button class="filter-btn" data-category="tickets">Tickets</button>
+            <button class="filter-btn" data-category="dining">Dining</button>
+            <button class="filter-btn" data-category="entertainment">Entertainment</button>
+            <button class="filter-btn" data-category="shopping">Shopping</button>
+            <button class="filter-btn" data-category="travel">Travel</button>
+            <button class="filter-btn" data-category="ai">AI Tools</button>
+            <button class="filter-btn" data-category="legal">Legal</button>
+            <button class="filter-btn" data-category="realestate">Real Estate</button>
+            <button class="filter-btn" data-category="community">Community</button>
+
+        </div>
+
+        <p class="source-label" id="directoryCount" aria-live="polite"></p>
+
+        <div class="grid grid-3" id="directoryGrid"></div>
+
+        <p id="noResults" class="notice" hidden>
+            No matching resources. Try a different search or select All Resources.
+        </p>
+
+    </div>
+</section>
+
+<!-- PERSONAL DASHBOARD -->
+
+<section class="section" id="favorites">
+    <div class="container">
+
+        <div class="section-heading">
+            <div>
+                <div class="section-tag">12 / Personalized Experience</div>
+                <h2>My LA Dashboard</h2>
+                <p>Save your favorite resources by selecting the star on any directory card.</p>
+            </div>
+
+            <button class="btn" id="clearFavorites">
+                Clear Favorites
+            </button>
+        </div>
+
+        <div class="grid grid-3" id="favoritesGrid"></div>
+
+        <div class="panel" id="favoritesEmpty">
+            <h3>⭐ Make 4O5.com Your Own</h3>
+            <p class="muted">
+                Your favorite resources will appear here.
+                No account, password or registration required.
+                Favorites are saved locally in this browser.
+            </p>
+
+            <a class="btn btn-primary" href="#directory">
+                Explore Directory
+            </a>
+        </div>
+
+    </div>
+</section>
+
+<!-- CONNECTED WEBSITE NETWORK -->
+
+<section class="section" id="network">
+    <div class="container">
+
+        <div class="section-heading">
+            <div>
+                <div class="section-tag">13 / The Connected Network</div>
+                <h2>Connected by 4O5</h2>
+                <p>Discover our growing network of independent websites.</p>
+            </div>
+        </div>
+
+        <div class="grid" id="networkGrid"></div>
+
+    </div>
+</section>
+
+<!-- ADVERTISING AND NEWS TIPS -->
+
+<section class="section" id="contact">
+    <div class="container grid grid-2">
+
+        <div class="ad-box ad-green">
+            <h2>GOT NEWS?</h2>
+            <p>Submit Los Angeles news tips, events and community updates.</p>
+
+            <div class="phone">480-269-2272</div>
+
+            <a class="btn" href="sms:+14802692272">
+                💬 Text Now
+            </a>
+        </div>
+
+        <div class="ad-box ad-yellow">
+            <h2>YOUR AD HERE</h2>
+            <p>Promote your business on 4O5.com.</p>
+
+            <div class="phone">480-269-2272</div>
+
+            <a class="btn" href="tel:+14802692272">
+                ☎ Call Now
+            </a>
+        </div>
+
+    </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer id="legal">
+    <div class="container">
+
+        <div class="footer-grid">
+
+            <div>
+                <a href="#" class="logo">
+                    4<span class="logo-o">O</span>5<span class="logo-com">.com</span>
+                </a>
+
+                <p>
+                    Named after Southern California's iconic 405 freeway.
+                    An independent digital gateway connecting Los Angeles
+                    with traffic, news, weather, entertainment and technology.
+                </p>
+
+                <p class="cyan">
+                    THE FUTURE OF LA STARTS HERE.
+                </p>
+            </div>
+
+            <div>
+                <h3>Explore 4O5</h3>
+                <div class="link-list">
+                    <a href="#traffic">Traffic Center <span>→</span></a>
+                    <a href="#weather">Weather <span>→</span></a>
+                    <a href="#news">LA News <span>→</span></a>
+                    <a href="#directory">Directory <span>→</span></a>
+                    <a href="#network">Our Network <span>→</span></a>
+                </div>
+            </div>
+
+            <div>
+                <h3>Connect With Us</h3>
+
+                <p>News tips, advertising and business inquiries:</p>
+
+                <a href="tel:+14802692272" style="font-size:20px;color:var(--cyan);font-weight:800">
+                    480-269-2272
+                </a>
+
+                <p>
+                    <a href="sms:+14802692272">Send a text message</a>
+                </p>
+
+                <button class="btn btn-outline" id="footerShare">
+                    Share 4O5.com
+                </button>
+            </div>
+
+        </div>
+
+        <hr>
+
+        <details>
+            <summary>Privacy Policy</summary>
+            <p>
+                4O5.com does not require visitors to register or create an account.
+                This website stores selected favorites locally in your browser.
+                Your browser may allow you to clear this information.
+            </p>
+            <p>
+                Location access is requested only when you select Find My Location.
+                Location coordinates are used to position the reference map.
+                The website does not intentionally save these coordinates to a
+                visitor database.
+            </p>
+            <p>
+                External services, including weather providers, map providers,
+                font services, image hosts and website hosting providers, may
+                receive technical information such as your IP address and browser
+                information when your browser connects to them.
+                Map requests may also reveal the geographic area being viewed.
+            </p>
+            <p>
+                Third-party websites have their own privacy policies.
+                We do not control their data collection practices.
+                If additional analytics or advertising technologies are installed,
+                this policy should be updated to describe their operation.
+            </p>
+        </details>
+
+        <details>
+            <summary>Terms of Use & General Disclaimer</summary>
+            <p>
+                4O5.com provides general informational resources and links
+                to independent third-party websites.
+                Information is provided as available without guarantees of
+                accuracy, completeness, availability or timeliness.
+            </p>
+            <p>
+                Traffic, weather, earthquake, flight and emergency information
+                may be delayed, incomplete or unavailable.
+                Always consult the appropriate official authority before
+                making travel or safety decisions.
+            </p>
+            <p>
+                Do not operate this website while driving.
+                4O5.com is not an emergency service, transportation provider,
+                travel agency, medical provider, law firm or financial advisor.
+            </p>
+            <p>
+                External links do not imply endorsement, partnership or
+                affiliation. Third-party services may require payment,
+                registration or acceptance of their own terms.
+            </p>
+        </details>
+
+        <details>
+            <summary>Artificial Intelligence Disclaimer</summary>
+            <p>
+                4O5.com provides links to independently operated artificial
+                intelligence services. It does not operate the underlying AI models.
+                AI-generated content may contain inaccurate or misleading
+                information and should be independently verified.
+                Do not submit confidential information to external AI services
+                without reviewing their privacy policies.
+            </p>
+        </details>
+
+        <details>
+            <summary>Data Sources & Attribution</summary>
+            <p>
+                Weather: Open-Meteo.
+                Earthquake information: United States Geological Survey.
+                Reference maps: OpenStreetMap contributors and Leaflet.
+                Official traffic information is available through Caltrans
+                and the California Highway Patrol.
+                News content is available through independent publishers.
+                Hero photography is hosted by Unsplash.
+            </p>
+            <p>
+                4O5.com is not affiliated with Caltrans, the State of California,
+                the City of Los Angeles, the United States Government or
+                any listed third-party organization unless expressly stated.
+            </p>
+            <p>
+                All third-party trademarks and brand names belong to
+                their respective owners.
+            </p>
+        </details>
+
+        <div class="footer-bottom">
+            <p>
+                © <span id="copyrightYear">2026</span> 4O5.com.
+                All rights reserved.
+            </p>
+
+            <p>
+                Independent • No Registration Required • Southern California
+            </p>
+        </div>
+
+    </div>
+</footer>
+
+<button class="back-top" id="backTop" aria-label="Back to top">↑</button>
+
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+"use strict";
+
+/* =========================================
+   GENERAL UTILITIES
+========================================= */
+
+const $ = id => document.getElementById(id);
+
+let toastTimer;
+
+function showToast(message) {
+    $("toast").textContent = message;
+    $("toast").hidden = false;
+
+    clearTimeout(toastTimer);
+
+    toastTimer = setTimeout(() => {
+        $("toast").hidden = true;
+    }, 3500);
+}
+
+function externalLink(url, label, className = "btn btn-outline") {
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.className = className;
+    link.textContent = label;
+
+    return link;
+}
+
+function createElement(tag, className, content) {
+    const element = document.createElement(tag);
+
+    if (className) element.className = className;
+
+    if (content !== undefined) {
+        element.textContent = content;
+    }
+
+    return element;
+}
+
+async function fetchJSON(url) {
+    const controller = new AbortController();
+
+    const timeout = setTimeout(() => {
+        controller.abort();
+    }, 15000);
+
+    try {
+        const response = await fetch(url, {
+            signal: controller.signal
+        });
+
+        if (!response.ok) {
+            throw new Error("Data source unavailable");
         }
 
-        function fetchLiveNews() {
-            const container = document.getElementById('liveNewsContainer');
-            if (container) {
-                container.innerHTML = '<div class="text-xs text-slate-400 flex items-center gap-2 py-6 justify-center"><i data-lucide="loader-2" class="w-4 h-4 animate-spin text-blue-400"></i> Syncing local feeds...</div>';
-                if (window.lucide) lucide.createIcons();
-                
-                setTimeout(() => {
-                    const shuffled = [...sampleNews].sort(() => 0.5 - Math.random());
-                    renderNews(shuffled);
-                }, 400);
-            }
+        return await response.json();
+
+    } finally {
+        clearTimeout(timeout);
+    }
+}
+
+/* =========================================
+   MOBILE NAVIGATION
+========================================= */
+
+$("menuButton").addEventListener("click", () => {
+    const open = $("navigation").classList.toggle("open");
+
+    $("menuButton").setAttribute(
+        "aria-expanded",
+        String(open)
+    );
+});
+
+document.querySelectorAll("#navigation a").forEach(link => {
+    link.addEventListener("click", () => {
+        $("navigation").classList.remove("open");
+        $("menuButton").setAttribute("aria-expanded", "false");
+    });
+});
+
+/* =========================================
+   LOS ANGELES CLOCK
+========================================= */
+
+function updateLAClock() {
+    const now = new Date();
+
+    const fullTime = new Intl.DateTimeFormat("en-US", {
+        timeZone: "America/Los_Angeles",
+        hour: "numeric",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: true,
+        timeZoneName: "short"
+    }).format(now);
+
+    const shortTime = new Intl.DateTimeFormat("en-US", {
+        timeZone: "America/Los_Angeles",
+        hour: "numeric",
+        minute: "2-digit",
+        hour12: true
+    }).format(now);
+
+    const date = new Intl.DateTimeFormat("en-US", {
+        timeZone: "America/Los_Angeles",
+        weekday: "long",
+        month: "long",
+        day: "numeric",
+        year: "numeric"
+    }).format(now);
+
+    $("laClock").textContent = fullTime;
+    $("metricTime").textContent = shortTime;
+    $("laDate").textContent = date;
+}
+
+updateLAClock();
+
+setInterval(updateLAClock, 1000);
+
+/* =========================================
+   WEATHER — OPEN-METEO
+========================================= */
+
+const weatherCodes = {
+    0: ["☀️", "Clear skies"],
+    1: ["🌤️", "Mainly clear"],
+    2: ["⛅", "Partly cloudy"],
+    3: ["☁️", "Overcast"],
+    45: ["🌫️", "Fog"],
+    48: ["🌫️", "Freezing fog"],
+    51: ["🌦️", "Light drizzle"],
+    53: ["🌦️", "Drizzle"],
+    55: ["🌧️", "Heavy drizzle"],
+    56: ["🌧️", "Freezing drizzle"],
+    57: ["🌧️", "Freezing drizzle"],
+    61: ["🌧️", "Light rain"],
+    63: ["🌧️", "Rain"],
+    65: ["🌧️", "Heavy rain"],
+    66: ["🌧️", "Freezing rain"],
+    67: ["🌧️", "Freezing rain"],
+    71: ["❄️", "Light snow"],
+    73: ["❄️", "Snow"],
+    75: ["❄️", "Heavy snow"],
+    77: ["❄️", "Snow grains"],
+    80: ["🌦️", "Light showers"],
+    81: ["🌧️", "Rain showers"],
+    82: ["🌧️", "Heavy showers"],
+    85: ["❄️", "Snow showers"],
+    86: ["❄️", "Heavy snow showers"],
+    95: ["⛈️", "Thunderstorm"],
+    96: ["⛈️", "Thunderstorm with hail"],
+    99: ["⛈️", "Severe thunderstorm"]
+};
+
+function getWeather(code) {
+    return weatherCodes[code] || ["🌡️", "Conditions unavailable"];
+}
+
+function temperature(value) {
+    return typeof value === "number" && Number.isFinite(value)
+        ? Math.round(value) + "°"
+        : "--";
+}
+
+let weatherBusy = false;
+let lastWeatherUpdate = null;
+
+async function loadWeather() {
+
+    if (weatherBusy) return;
+
+    weatherBusy = true;
+    $("refreshWeather").disabled = true;
+    $("weatherStatus").textContent = "Retrieving weather data...";
+
+    const url =
+        "https://api.open-meteo.com/v1/forecast" +
+        "?latitude=34.0522" +
+        "&longitude=-118.2437" +
+        "&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m" +
+        "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max" +
+        "&temperature_unit=fahrenheit" +
+        "&wind_speed_unit=mph" +
+        "&timezone=America%2FLos_Angeles" +
+        "&forecast_days=7";
+
+    try {
+        const data = await fetchJSON(url);
+
+        if (!data.current || !data.daily) {
+            throw new Error("Incomplete weather data");
         }
 
-        // --- REAL-TIME LA CLOCK ---
-        function updateLATime() {
-            const timeElement = document.getElementById('laClock');
-            if (timeElement) {
-                const options = { 
-                    timeZone: 'America/Los_Angeles',
-                    hour: 'numeric',
-                    minute: '2-digit',
-                    second: '2-digit',
-                    hour12: true
-                };
-                timeElement.textContent = new Intl.DateTimeFormat('en-US', options).format(new Date());
-            }
+        const current = data.current;
+        const daily = data.daily;
+
+        const weather = getWeather(current.weather_code);
+
+        const temp = temperature(current.temperature_2m) + "F";
+
+        $("weatherTicker").textContent =
+            "LA " + temp + " · " + weather[1];
+
+        $("metricTemperature").textContent = temp;
+        $("metricWeather").textContent = weather[1];
+        $("currentTemperature").textContent = temp;
+        $("currentCondition").textContent = weather[1];
+        $("weatherIcon").textContent = weather[0];
+
+        const humidity = current.relative_humidity_2m;
+        const wind = current.wind_speed_10m;
+
+        $("weatherDetails").textContent =
+            "Feels like " + temperature(current.apparent_temperature) + "F" +
+            " • Humidity " + (humidity ?? "--") + "%" +
+            " • Wind " + (typeof wind === "number" ? Math.round(wind) : "--") + " mph";
+
+        $("forecastGrid").replaceChildren();
+
+        daily.time.forEach((date, index) => {
+
+            const forecast = getWeather(daily.weather_code[index]);
+
+            const dayName = new Date(date + "T12:00:00Z")
+                .toLocaleDateString("en-US", {
+                    weekday: "short",
+                    timeZone: "UTC"
+                });
+
+            const card = createElement("div", "forecast-day");
+
+            card.append(
+                createElement("strong", "", dayName),
+                createElement("div", "forecast-icon", forecast[0]),
+                createElement(
+                    "div",
+                    "forecast-temp",
+                    temperature(daily.temperature_2m_max[index])
+                ),
+                createElement(
+                    "div",
+                    "forecast-low",
+                    temperature(daily.temperature_2m_min[index])
+                ),
+                createElement("div", "small muted", forecast[1]),
+                createElement(
+                    "div",
+                    "small cyan",
+                    "Rain " +
+                    (daily.precipitation_probability_max[index] ?? "--") +
+                    "%"
+                )
+            );
+
+            $("forecastGrid").appendChild(card);
+        });
+
+        lastWeatherUpdate = new Date();
+
+        $("weatherStatus").textContent =
+            "Retrieved " +
+            lastWeatherUpdate.toLocaleTimeString("en-US", {
+                timeZone: "America/Los_Angeles",
+                timeZoneName: "short"
+            }) +
+            " • Weather source time: " +
+            (current.time || "Not supplied") +
+            " Pacific Time";
+
+    } catch (error) {
+
+        if (lastWeatherUpdate) {
+            $("weatherStatus").textContent =
+                "Refresh failed. Showing previously retrieved weather from " +
+                lastWeatherUpdate.toLocaleString() + ".";
+
+            $("weatherTicker").textContent =
+                "Weather update delayed";
+
+        } else {
+            $("weatherTicker").textContent =
+                "Weather temporarily unavailable";
+
+            $("metricWeather").textContent =
+                "Weather source unavailable";
+
+            $("currentCondition").textContent =
+                "Weather data temporarily unavailable";
+
+            $("forecastGrid").replaceChildren(
+                createElement(
+                    "p",
+                    "loading",
+                    "Unable to retrieve the forecast. Please try again or visit the National Weather Service."
+                )
+            );
+
+            $("weatherStatus").textContent =
+                "Weather source unavailable. No estimated values are displayed.";
         }
 
-        // --- GLOBAL CLOUD DATABASE TRACKER (FIREBASE REST + IP GEOLOCATION) ---
-        const DB_URL = "https://eyeonvegas-f1a27-default-rtdb.firebaseio.com/visitors_4o5";
+    } finally {
+        weatherBusy = false;
+        $("refreshWeather").disabled = false;
+    }
+}
 
-        async function initGlobalTracker() {
-            const now = new Date();
-            const currentDate = now.toLocaleDateString();
-            const currentTime = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+$("refreshWeather").addEventListener("click", loadWeather);
 
-            let visitorIp = "Detecting...";
-            let city = "Los Angeles";
-            let state = "CA";
-            let country = "US";
+loadWeather();
 
-            try {
-                const ipRes = await fetch('https://api.ipify.org?format=json');
-                const ipData = await ipRes.json();
-                if (ipData && ipData.ip) {
-                    visitorIp = ipData.ip;
-                    
-                    try {
-                        const geoRes = await fetch(`https://ipapi.co/${visitorIp}/json/`);
-                        const geoData = await geoRes.json();
-                        if (geoData && geoData.city) {
-                            city = geoData.city || 'Los Angeles';
-                            state = geoData.region_code || geoData.region || 'CA';
-                            country = geoData.country_code || 'US';
-                        }
-                    } catch(e) {}
-                }
-            } catch (e) {
-                visitorIp = "127.0.0.1";
+setInterval(loadWeather, 600000);
+
+/* =========================================
+   INTERACTIVE REFERENCE MAP
+========================================= */
+
+let map = null;
+let userMarker = null;
+let userAccuracy = null;
+
+function initializeMap() {
+
+    if (!window.L) {
+        $("trafficMap").textContent =
+            "Map service unavailable. Please use the official traffic links.";
+
+        return;
+    }
+
+    map = L.map("trafficMap", {
+        scrollWheelZoom: false
+    }).setView([33.99, -118.34], 9);
+
+    L.tileLayer(
+        "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+        {
+            maxZoom: 19,
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+        }
+    ).addTo(map);
+
+    const locations = [
+        [34.273, -118.469, "San Fernando Valley / I-5 area"],
+        [34.151, -118.466, "US-101 / I-405 area"],
+        [34.119, -118.475, "Sepulveda Pass"],
+        [34.058, -118.447, "Westwood"],
+        [34.030, -118.433, "I-10 / I-405 area"],
+        [33.9425, -118.4081, "Los Angeles International Airport"],
+        [33.8358, -118.3406, "Torrance"],
+        [33.7701, -118.1937, "Long Beach"],
+        [33.6595, -117.9988, "Huntington Beach"],
+        [33.6846, -117.8265, "Irvine"]
+    ];
+
+    locations.forEach(location => {
+
+        const marker = L.circleMarker(
+            [location[0], location[1]],
+            {
+                radius: 7,
+                color: "#ffffff",
+                weight: 2,
+                fillColor: "#0878dc",
+                fillOpacity: 0.95
             }
+        ).addTo(map);
 
-            const newVisitor = {
-                date: currentDate,
-                time: currentTime,
-                ip: visitorIp,
-                city: city,
-                state: state,
-                country: country,
-                timestamp: Date.now()
+        const popup = document.createElement("div");
+
+        popup.appendChild(
+            createElement("strong", "", location[2])
+        );
+
+        popup.appendChild(document.createElement("br"));
+
+        popup.appendChild(
+            externalLink(
+                "https://www.google.com/maps/search/?api=1&query=" +
+                location[0] + "," + location[1],
+                "Open location in Maps ↗",
+                ""
+            )
+        );
+
+        marker.bindPopup(popup);
+    });
+}
+
+initializeMap();
+
+/* =========================================
+   OPTIONAL GPS LOCATION
+========================================= */
+
+$("locateButton").addEventListener("click", () => {
+
+    if (!navigator.geolocation) {
+        $("locationStatus").textContent =
+            "Geolocation is not supported by this browser.";
+
+        return;
+    }
+
+    if (!map) {
+        $("locationStatus").textContent =
+            "Map unavailable. Visit GPS0.com for additional GPS resources.";
+
+        return;
+    }
+
+    $("locationStatus").textContent =
+        "Requesting your permission to access your location...";
+
+    $("locateButton").disabled = true;
+
+    navigator.geolocation.getCurrentPosition(
+
+        position => {
+
+            const lat = position.coords.latitude;
+            const lon = position.coords.longitude;
+            const accuracy = position.coords.accuracy;
+
+            if (userMarker) map.removeLayer(userMarker);
+            if (userAccuracy) map.removeLayer(userAccuracy);
+
+            userMarker = L.marker([lat, lon])
+                .addTo(map)
+                .bindPopup("Your reported location");
+
+            userAccuracy = L.circle([lat, lon], {
+                radius: accuracy,
+                color: "#0891b2",
+                fillOpacity: 0.12
+            }).addTo(map);
+
+            map.setView([lat, lon], 13);
+
+            userMarker.openPopup();
+
+            $("locationStatus").textContent =
+                "Latitude: " + lat.toFixed(5) +
+                " • Longitude: " + lon.toFixed(5) +
+                " • Estimated accuracy: " + Math.round(accuracy) + " meters";
+
+            $("locateButton").disabled = false;
+        },
+
+        error => {
+
+            const messages = {
+                1: "Location permission was denied. You can enable it in your browser settings.",
+                2: "Your current location could not be determined.",
+                3: "Location request timed out. Please try again."
             };
 
-            try {
-                await fetch(`${DB_URL}.json`, {
-                    method: 'POST',
-                    body: JSON.stringify(newVisitor),
-                    headers: { 'Content-Type': 'application/json' }
-                });
-            } catch (e) {}
+            $("locationStatus").textContent =
+                messages[error.code] || "Location unavailable.";
 
-            fetchGlobalLogs();
+            $("locateButton").disabled = false;
+        },
+
+        {
+            enableHighAccuracy: true,
+            timeout: 15000,
+            maximumAge: 30000
+        }
+    );
+});
+
+/* =========================================
+   USGS EARTHQUAKE MONITOR
+========================================= */
+
+let quakeBusy = false;
+let lastQuakeUpdate = null;
+
+async function loadEarthquakes() {
+
+    if (quakeBusy) return;
+
+    quakeBusy = true;
+    $("refreshQuakes").disabled = true;
+    $("quakeStatus").textContent = "Retrieving USGS earthquake reports...";
+
+    const url =
+        "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_day.geojson";
+
+    try {
+
+        const data = await fetchJSON(url);
+
+        if (!Array.isArray(data.features)) {
+            throw new Error("Invalid earthquake data");
         }
 
-        async function fetchGlobalLogs() {
-            const statusBadge = document.getElementById('cloudStatusBadge');
-            const tbody = document.getElementById('visitorLogBody');
-            
-            try {
-                const response = await fetch(`${DB_URL}.json`);
-                if (!response.ok) {
-                    if (statusBadge) {
-                        statusBadge.textContent = "Rules Locked";
-                        statusBadge.className = "text-lg font-bold text-rose-400";
-                    }
-                    return;
-                }
+        const regional = data.features.filter(event => {
 
-                const data = await response.json();
-                if (statusBadge) {
-                    statusBadge.textContent = "Global Active";
-                    statusBadge.className = "text-lg font-bold text-emerald-400";
-                }
+            const coords = event.geometry?.coordinates;
 
-                if (tbody) {
-                    tbody.innerHTML = '';
-                    if (data) {
-                        const logsArray = Object.values(data).sort((a, b) => (a.timestamp || 0) - (b.timestamp || 0));
-                        
-                        document.getElementById('liveHitCounter').textContent = logsArray.length.toLocaleString();
-                        document.getElementById('totalApiHits').textContent = logsArray.length.toLocaleString();
+            if (!coords || coords.length < 2) return false;
 
-                        logsArray.forEach((log, index) => {
-                            const row = document.createElement('tr');
-                            row.className = "hover:bg-slate-900/50";
-                            row.innerHTML = `
-                                <td class="px-3 py-2 text-slate-500 font-mono">${index + 1}</td>
-                                <td class="px-3 py-2 text-slate-300">${log.date || 'Recent'}</td>
-                                <td class="px-3 py-2 text-slate-300">${log.time || '--:--'}</td>
-                                <td class="px-3 py-2 text-blue-400 font-mono">${log.ip || '127.0.0.1'}</td>
-                                <td class="px-3 py-2 text-slate-200">${log.city || 'Los Angeles'}</td>
-                                <td class="px-3 py-2 text-slate-200">${log.state || 'CA'}</td>
-                                <td class="px-3 py-2 text-slate-300 uppercase">${log.country || 'US'}</td>
-                                <td class="px-3 py-2"><span class="text-emerald-400">OK</span></td>
-                            `;
-                            tbody.appendChild(row);
-                        });
-                    } else {
-                        tbody.innerHTML = '<tr><td colspan="8" class="px-3 py-4 text-center text-slate-500">No global logs recorded in cloud yet.</td></tr>';
-                        document.getElementById('liveHitCounter').textContent = '0';
-                        document.getElementById('totalApiHits').textContent = '0';
-                    }
-                }
-            } catch (e) {
-                if (statusBadge) {
-                    statusBadge.textContent = "Network Error";
-                    statusBadge.className = "text-lg font-bold text-amber-400";
-                }
-            }
-        }
+            const longitude = coords[0];
+            const latitude = coords[1];
 
-        function resetVisitorCounter() {
-            if (confirm('Are you sure you want to clear all cumulative global logs from the cloud database?')) {
-                fetch(`${DB_URL}.json`, { method: 'DELETE' })
-                    .then(() => {
-                        fetchGlobalLogs();
-                        alert('Global cloud database successfully reset.');
+            return latitude >= 32.4 &&
+                   latitude <= 35.8 &&
+                   longitude >= -121.0 &&
+                   longitude <= -114.5;
+        });
+
+        regional.sort(
+            (a, b) => b.properties.time - a.properties.time
+        );
+
+        $("metricQuakes").textContent = regional.length;
+
+        $("quakeList").replaceChildren();
+
+        if (!regional.length) {
+
+            $("quakeList").appendChild(
+                createElement(
+                    "p",
+                    "green",
+                    "No magnitude 2.5+ earthquakes were reported in the monitored area during the past 24 hours."
+                )
+            );
+
+        } else {
+
+            regional.slice(0, 10).forEach(event => {
+
+                const properties = event.properties;
+
+                const item = createElement("div", "quake-item");
+
+                const mag = createElement(
+                    "div",
+                    "magnitude",
+                    Number.isFinite(properties.mag)
+                        ? properties.mag.toFixed(1)
+                        : "--"
+                );
+
+                const detail = createElement("div");
+
+                const title = createElement(
+                    "div",
+                    "quake-location",
+                    properties.place || "Location unavailable"
+                );
+
+                const time = createElement(
+                    "div",
+                    "quake-time",
+                    new Date(properties.time).toLocaleString("en-US", {
+                        timeZone: "America/Los_Angeles",
+                        timeZoneName: "short"
                     })
-                    .catch(() => alert('Error clearing database.'));
-            }
+                );
+
+                detail.append(title, time);
+
+                if (
+                    typeof properties.url === "string" &&
+                    properties.url.startsWith("https://earthquake.usgs.gov/")
+                ) {
+                    detail.appendChild(
+                        externalLink(
+                            properties.url,
+                            "USGS event details ↗",
+                            "small cyan"
+                        )
+                    );
+                }
+
+                item.append(mag, detail);
+
+                $("quakeList").appendChild(item);
+            });
         }
 
-        // --- INITIALIZATION ---
-        document.addEventListener('DOMContentLoaded', () => {
-            renderNews(sampleNews);
-            updateLATime();
-            setInterval(updateLATime, 1000);
-            initGlobalTracker();
+        lastQuakeUpdate = new Date();
 
-            if (window.lucide) lucide.createIcons();
-        });
+        $("quakeStatus").textContent =
+            "Source: USGS • Retrieved " +
+            lastQuakeUpdate.toLocaleTimeString("en-US", {
+                timeZone: "America/Los_Angeles",
+                timeZoneName: "short"
+            }) +
+            " • Showing up to 10 most recent regional events.";
 
-        // --- DIRECTORY FILTERING ---
-        function filterCategory(category) {
-            const buttons = ['all', 'sports', 'tickets', 'dining', 'entertainment', 'general'];
-            buttons.forEach(btn => {
-                const el = document.getElementById(`btn-${btn}`);
-                if (el) {
-                    el.className = (btn === category) 
-                        ? "bg-blue-600 text-white font-bold px-3 py-1.5 rounded-lg transition-colors"
-                        : "bg-slate-900 border border-slate-800 text-slate-300 hover:bg-slate-800 px-3 py-1.5 rounded-lg font-medium transition-colors";
-                }
+    } catch (error) {
+
+        if (lastQuakeUpdate) {
+
+            $("quakeStatus").textContent =
+                "Refresh failed. Showing previously retrieved data from " +
+                lastQuakeUpdate.toLocaleString() + ".";
+
+        } else {
+
+            $("metricQuakes").textContent = "--";
+
+            $("quakeList").replaceChildren(
+                createElement(
+                    "p",
+                    "muted",
+                    "Earthquake reports are temporarily unavailable. Please visit the official USGS earthquake map."
+                )
+            );
+
+            $("quakeStatus").textContent =
+                "Unable to retrieve USGS data.";
+        }
+
+    } finally {
+        quakeBusy = false;
+        $("refreshQuakes").disabled = false;
+    }
+}
+
+$("refreshQuakes").addEventListener("click", loadEarthquakes);
+
+loadEarthquakes();
+
+setInterval(loadEarthquakes, 300000);
+
+/* =========================================
+   LOS ANGELES SPORTS TEAMS
+========================================= */
+
+const sportsTeams = [
+    ["⚾", "LA Dodgers", "Major League Baseball", "https://www.mlb.com/dodgers"],
+    ["🏀", "LA Lakers", "NBA Basketball", "https://www.nba.com/lakers/"],
+    ["🏈", "LA Rams", "NFL Football", "https://www.therams.com/"],
+    ["🏀", "LA Clippers", "NBA Basketball", "https://www.nba.com/clippers/"],
+    ["🏒", "LA Kings", "NHL Hockey", "https://www.nhl.com/kings/"],
+    ["🏈", "LA Chargers", "NFL Football", "https://www.chargers.com/"],
+    ["⚽", "LA Galaxy", "Major League Soccer", "https://www.lagalaxy.com/"],
+    ["⚽", "LAFC", "Major League Soccer", "https://www.lafc.com/"],
+    ["⚾", "LA Angels", "Major League Baseball", "https://www.mlb.com/angels"],
+    ["🏒", "Anaheim Ducks", "NHL Hockey", "https://www.nhl.com/ducks/"],
+    ["🏀", "LA Sparks", "WNBA Basketball", "https://sparks.wnba.com/"],
+    ["⚽", "Angel City FC", "National Women's Soccer League", "https://angelcity.com/"]
+];
+
+sportsTeams.forEach(team => {
+
+    const card = externalLink(
+        team[3],
+        "",
+        "card quick-card"
+    );
+
+    card.append(
+        createElement("span", "card-icon", team[0]),
+        createElement("h3", "", team[1]),
+        createElement("p", "", team[2]),
+        createElement("span", "arrow", "Official team website ↗")
+    );
+
+    $("sportsGrid").appendChild(card);
+});
+
+/* =========================================
+   COMPLETE DIRECTORY DATA
+========================================= */
+
+const directory = [
+
+    {
+        id: "dodgers",
+        name: "Los Angeles Dodgers",
+        category: "sports",
+        icon: "⚾",
+        description: "Official Dodgers news, scores, schedules and tickets.",
+        url: "https://www.mlb.com/dodgers",
+        keywords: "baseball mlb games sports"
+    },
+
+    {
+        id: "rams",
+        name: "Los Angeles Rams",
+        category: "sports",
+        icon: "🏈",
+        description: "Official Rams news, NFL schedules and team information.",
+        url: "https://www.therams.com/",
+        keywords: "football nfl sofi"
+    },
+
+    {
+        id: "lakers",
+        name: "Los Angeles Lakers",
+        category: "sports",
+        icon: "🏀",
+        description: "Official Lakers basketball information.",
+        url: "https://www.nba.com/lakers/",
+        keywords: "nba basketball tickets"
+    },
+
+    {
+        id: "clippers",
+        name: "LA Clippers",
+        category: "sports",
+        icon: "🏀",
+        description: "Clippers schedules, news and basketball information.",
+        url: "https://www.nba.com/clippers/",
+        keywords: "nba basketball intuit dome"
+    },
+
+    {
+        id: "kings",
+        name: "LA Kings",
+        category: "sports",
+        icon: "🏒",
+        description: "Official Los Angeles Kings hockey resources.",
+        url: "https://www.nhl.com/kings/",
+        keywords: "nhl hockey ice"
+    },
+
+    {
+        id: "espn",
+        name: "ESPN Sports",
+        category: "sports",
+        icon: "🏆",
+        description: "Sports scores, schedules, news and coverage.",
+        url: "https://www.espn.com/",
+        keywords: "scores baseball basketball football"
+    },
+
+    {
+        id: "ticketmaster",
+        name: "Ticketmaster LA",
+        category: "tickets",
+        icon: "🎟️",
+        description: "Tickets for sporting events, concerts, theater and family entertainment.",
+        url: "https://www.ticketmaster.com/",
+        keywords: "concerts tickets entertainment theater"
+    },
+
+    {
+        id: "livenation",
+        name: "Live Nation LA",
+        category: "tickets",
+        icon: "🎤",
+        description: "Concert tours, music festivals and venue listings.",
+        url: "https://www.livenation.com/",
+        keywords: "music concerts festival entertainment"
+    },
+
+    {
+        id: "stubhub",
+        name: "StubHub",
+        category: "tickets",
+        icon: "🎫",
+        description: "Third-party marketplace for event tickets.",
+        url: "https://www.stubhub.com/",
+        keywords: "resale tickets sports concerts"
+    },
+
+    {
+        id: "axs",
+        name: "AXS Tickets",
+        category: "tickets",
+        icon: "🎟️",
+        description: "Explore live entertainment and event tickets.",
+        url: "https://www.axs.com/",
+        keywords: "concerts sports shows"
+    },
+
+    {
+        id: "resy",
+        name: "Resy LA",
+        category: "dining",
+        icon: "🍽️",
+        description: "Restaurant reservations, dining guides and culinary destinations.",
+        url: "https://resy.com/",
+        keywords: "restaurant reservations steak sushi food"
+    },
+
+    {
+        id: "opentable",
+        name: "OpenTable LA",
+        category: "dining",
+        icon: "🍷",
+        description: "Discover restaurants and make dining reservations.",
+        url: "https://www.opentable.com/",
+        keywords: "restaurants food reservations dinner"
+    },
+
+    {
+        id: "eater",
+        name: "Eater LA",
+        category: "dining",
+        icon: "🍴",
+        description: "Los Angeles dining guides, food news and culinary culture.",
+        url: "https://la.eater.com/",
+        keywords: "food restaurants dining new openings"
+    },
+
+    {
+        id: "yelp",
+        name: "Yelp Los Angeles",
+        category: "dining",
+        icon: "⭐",
+        description: "Explore local restaurants and community reviews.",
+        url: "https://www.yelp.com/search?find_desc=Restaurants&find_loc=Los+Angeles%2C+CA",
+        keywords: "restaurant reviews dining food"
+    },
+
+    {
+        id: "infatuation",
+        name: "The Infatuation LA",
+        category: "dining",
+        icon: "🥗",
+        description: "Restaurant recommendations and neighborhood dining guides.",
+        url: "https://www.theinfatuation.com/los-angeles",
+        keywords: "best restaurants food dining"
+    },
+
+    {
+        id: "discoverla",
+        name: "Discover Los Angeles",
+        category: "entertainment",
+        icon: "🌴",
+        description: "Official tourism guides, neighborhoods, attractions and events.",
+        url: "https://www.discoverlosangeles.com/",
+        keywords: "tourism hollywood attractions vacation"
+    },
+
+    {
+        id: "timeout",
+        name: "Time Out Los Angeles",
+        category: "entertainment",
+        icon: "🎉",
+        description: "Things to do, entertainment, restaurants and nightlife.",
+        url: "https://www.timeout.com/los-angeles",
+        keywords: "nightlife weekend events concerts"
+    },
+
+    {
+        id: "universal",
+        name: "Universal Studios Hollywood",
+        category: "entertainment",
+        icon: "🎬",
+        description: "Theme park attractions and entertainment experiences.",
+        url: "https://www.universalstudioshollywood.com/",
+        keywords: "theme park movies rides"
+    },
+
+    {
+        id: "getty",
+        name: "The Getty",
+        category: "entertainment",
+        icon: "🎨",
+        description: "Art collections, exhibitions, architecture and gardens.",
+        url: "https://www.getty.edu/visit/",
+        keywords: "museum art free attractions"
+    },
+
+    {
+        id: "griffith",
+        name: "Griffith Observatory",
+        category: "entertainment",
+        icon: "🔭",
+        description: "Astronomy, exhibitions and iconic views of Los Angeles.",
+        url: "https://griffithobservatory.org/",
+        keywords: "free attractions science hollywood hiking"
+    },
+
+    {
+        id: "broad",
+        name: "The Broad",
+        category: "entertainment",
+        icon: "🖼️",
+        description: "Contemporary art museum in downtown Los Angeles.",
+        url: "https://www.thebroad.org/",
+        keywords: "museum free art downtown"
+    },
+
+    {
+        id: "pier",
+        name: "Santa Monica Pier",
+        category: "entertainment",
+        icon: "🎡",
+        description: "Explore the famous Southern California waterfront attraction.",
+        url: "https://www.santamonicapier.org/",
+        keywords: "beach ocean free amusement"
+    },
+
+    {
+        id: "rodeodrive",
+        name: "Rodeo Drive",
+        category: "shopping",
+        icon: "💎",
+        description: "Explore the iconic Beverly Hills luxury shopping destination.",
+        url: "https://www.rodeodrive-bh.com/",
+        keywords: "luxury fashion designer beverly hills"
+    },
+
+    {
+        id: "grove",
+        name: "The Grove",
+        category: "shopping",
+        icon: "🛍️",
+        description: "Los Angeles shopping, dining and entertainment.",
+        url: "https://thegrovela.com/",
+        keywords: "mall fashion shopping restaurants"
+    },
+
+    {
+        id: "centurycity",
+        name: "Westfield Century City",
+        category: "shopping",
+        icon: "🛒",
+        description: "Shopping, dining and lifestyle destinations.",
+        url: "https://www.westfield.com/en/united-states/centurycity",
+        keywords: "mall shopping luxury restaurants"
+    },
+
+    {
+        id: "my90210",
+        name: "My90210.com",
+        category: "shopping",
+        icon: "💎",
+        description: "Explore Beverly Hills shopping, lifestyle and local resources.",
+        url: "https://My90210.com",
+        keywords: "beverly hills rodeo luxury beauty real estate"
+    },
+
+    {
+        id: "lax",
+        name: "LAX Airport",
+        category: "travel",
+        icon: "✈️",
+        description: "Official Los Angeles International Airport information.",
+        url: "https://www.flylax.com/",
+        keywords: "airport flights travel parking"
+    },
+
+    {
+        id: "metro",
+        name: "Los Angeles Metro",
+        category: "travel",
+        icon: "🚇",
+        description: "Bus and rail schedules, maps and transit information.",
+        url: "https://www.metro.net/",
+        keywords: "train bus subway public transportation"
+    },
+
+    {
+        id: "caltrans",
+        name: "Caltrans QuickMap",
+        category: "travel",
+        icon: "🚘",
+        description: "Official California traffic, road incidents and camera resources.",
+        url: "https://quickmap.dot.ca.gov/",
+        keywords: "405 freeway traffic accidents cameras closures"
+    },
+
+    {
+        id: "gaslocate",
+        name: "GasLocate.com",
+        category: "travel",
+        icon: "⛽",
+        description: "Explore nearby gas station resources.",
+        url: "https://GasLocate.com",
+        keywords: "gas fuel gasoline stations"
+    },
+
+    {
+        id: "gps0",
+        name: "GPS0.com",
+        category: "travel",
+        icon: "📍",
+        description: "GPS and location-sharing utilities.",
+        url: "https://GPS0.com",
+        keywords: "gps location coordinates map"
+    },
+
+    {
+        id: "arrivetime",
+        name: "ArriveTime.com",
+        category: "travel",
+        icon: "🕒",
+        description: "Arrival-time and travel coordination resources.",
+        url: "https://ArriveTime.com",
+        keywords: "arrival eta directions travel"
+    },
+
+    {
+        id: "4eta",
+        name: "4ETA.com",
+        category: "travel",
+        icon: "🧭",
+        description: "Estimated arrival-time resources.",
+        url: "https://4ETA.com",
+        keywords: "eta navigation arrival driving"
+    },
+
+    {
+        id: "chatgpt",
+        name: "ChatGPT",
+        category: "ai",
+        icon: "✦",
+        description: "Conversational AI for research, writing, analysis and coding.",
+        url: "https://chatgpt.com/",
+        keywords: "openai artificial intelligence chatbot"
+    },
+
+    {
+        id: "openai",
+        name: "OpenAI",
+        category: "ai",
+        icon: "✧",
+        description: "Artificial intelligence research, products and developer resources.",
+        url: "https://openai.com/",
+        keywords: "gpt artificial intelligence api"
+    },
+
+    {
+        id: "gemini",
+        name: "Google Gemini",
+        category: "ai",
+        icon: "✦",
+        description: "AI assistance for research, writing and creative tasks.",
+        url: "https://gemini.google.com/",
+        keywords: "google ai chatbot artificial intelligence"
+    },
+
+    {
+        id: "claude",
+        name: "Claude",
+        category: "ai",
+        icon: "✺",
+        description: "AI assistance for writing, reasoning and document analysis.",
+        url: "https://claude.ai/",
+        keywords: "anthropic ai research writing"
+    },
+
+    {
+        id: "perplexity",
+        name: "Perplexity",
+        category: "ai",
+        icon: "⌕",
+        description: "AI-powered search and research assistance.",
+        url: "https://www.perplexity.ai/",
+        keywords: "search ai research sources"
+    },
+
+    {
+        id: "copilot",
+        name: "Microsoft Copilot",
+        category: "ai",
+        icon: "◈",
+        description: "Artificial intelligence and productivity assistance.",
+        url: "https://copilot.microsoft.com/",
+        keywords: "microsoft bing ai chatbot"
+    },
+
+    {
+        id: "udocket",
+        name: "uDocket.com",
+        category: "legal",
+        icon: "⚖️",
+        description: "Independent directory of legal resources and information.",
+        url: "https://uDocket.com",
+        keywords: "attorneys courts lawyers legal ai"
+    },
+
+    {
+        id: "lacourt",
+        name: "Los Angeles Superior Court",
+        category: "legal",
+        icon: "🏛️",
+        description: "Official Los Angeles County court information.",
+        url: "https://www.lacourt.org/",
+        keywords: "court cases legal justice"
+    },
+
+    {
+        id: "calbar",
+        name: "State Bar of California",
+        category: "legal",
+        icon: "⚖️",
+        description: "Attorney search and California legal consumer resources.",
+        url: "https://www.calbar.ca.gov/",
+        keywords: "lawyers attorneys license legal"
+    },
+
+    {
+        id: "pacer",
+        name: "PACER",
+        category: "legal",
+        icon: "📄",
+        description: "Federal court records and electronic case information.",
+        url: "https://pacer.uscourts.gov/",
+        keywords: "federal court docket cases legal"
+    },
+
+    {
+        id: "zillow",
+        name: "Zillow",
+        category: "realestate",
+        icon: "🏠",
+        description: "Explore homes for sale and rental properties.",
+        url: "https://www.zillow.com/los-angeles-ca/",
+        keywords: "property houses homes rentals real estate"
+    },
+
+    {
+        id: "realtor",
+        name: "Realtor.com",
+        category: "realestate",
+        icon: "🏡",
+        description: "Search residential real estate listings.",
+        url: "https://www.realtor.com/",
+        keywords: "houses homes property real estate"
+    },
+
+    {
+        id: "redfin",
+        name: "Redfin",
+        category: "realestate",
+        icon: "🏙️",
+        description: "Explore real estate listings and market information.",
+        url: "https://www.redfin.com/",
+        keywords: "real estate houses condos"
+    },
+
+    {
+        id: "lacity",
+        name: "City of Los Angeles",
+        category: "community",
+        icon: "🏛️",
+        description: "Official city services and public information.",
+        url: "https://lacity.gov/",
+        keywords: "government city services permits"
+    },
+
+    {
+        id: "lacounty",
+        name: "Los Angeles County",
+        category: "community",
+        icon: "🌐",
+        description: "Official county government resources.",
+        url: "https://lacounty.gov/",
+        keywords: "government county community services"
+    },
+
+    {
+        id: "library",
+        name: "Los Angeles Public Library",
+        category: "community",
+        icon: "📚",
+        description: "Library services, learning resources and community events.",
+        url: "https://www.lapl.org/",
+        keywords: "books education free learning"
+    },
+
+    {
+        id: "mrclubs",
+        name: "MrClubs.com",
+        category: "community",
+        icon: "🤝",
+        description: "Explore clubs, groups and community connections.",
+        url: "https://MrClubs.com",
+        keywords: "clubs groups friends community"
+    }
+
+];
+
+/* =========================================
+   DIRECTORY FILTERS AND FAVORITES
+========================================= */
+
+const categoryNames = {
+    sports: "LA Sports",
+    tickets: "Tickets & Events",
+    dining: "Dining",
+    entertainment: "Entertainment",
+    shopping: "Shopping",
+    travel: "Transportation & Travel",
+    ai: "Artificial Intelligence",
+    legal: "Legal Resources",
+    realestate: "Real Estate",
+    community: "Community"
+};
+
+let activeCategory = "all";
+
+let favorites = [];
+
+try {
+    const stored = JSON.parse(
+        localStorage.getItem("4o5_favorites_v1") || "[]"
+    );
+
+    if (Array.isArray(stored)) {
+        favorites = stored.filter(id =>
+            directory.some(item => item.id === id)
+        );
+    }
+
+} catch (error) {
+    favorites = [];
+}
+
+function saveFavorites() {
+
+    try {
+        localStorage.setItem(
+            "4o5_favorites_v1",
+            JSON.stringify(favorites)
+        );
+
+    } catch (error) {
+
+        showToast(
+            "Browser storage unavailable. Favorites will last only for this session."
+        );
+    }
+}
+
+function toggleFavorite(id) {
+
+    if (favorites.includes(id)) {
+
+        favorites = favorites.filter(item => item !== id);
+
+        showToast("Removed from My LA Dashboard");
+
+    } else {
+
+        favorites.push(id);
+
+        showToast("Added to My LA Dashboard");
+    }
+
+    saveFavorites();
+
+    renderDirectory();
+    renderFavorites();
+}
+
+function makeDirectoryCard(item) {
+
+    const card = createElement(
+        "article",
+        "card directory-card"
+    );
+
+    const favorite = createElement(
+        "button",
+        "favorite-btn",
+        favorites.includes(item.id) ? "★" : "☆"
+    );
+
+    favorite.type = "button";
+
+    favorite.setAttribute(
+        "aria-label",
+        (favorites.includes(item.id) ? "Remove " : "Save ") +
+        item.name + " favorite"
+    );
+
+    favorite.setAttribute(
+        "aria-pressed",
+        String(favorites.includes(item.id))
+    );
+
+    if (favorites.includes(item.id)) {
+        favorite.classList.add("saved");
+    }
+
+    favorite.addEventListener("click", () => {
+        toggleFavorite(item.id);
+    });
+
+    card.append(
+        favorite,
+        createElement("span", "card-icon", item.icon),
+        createElement("h3", "", item.name),
+        createElement(
+            "span",
+            "category-label",
+            categoryNames[item.category] || item.category
+        ),
+        createElement("p", "", item.description),
+        externalLink(item.url, "Visit Website ↗")
+    );
+
+    return card;
+}
+
+function renderDirectory() {
+
+    const search = $("directorySearch").value
+        .toLowerCase()
+        .trim();
+
+    const words = search.split(/\s+/).filter(Boolean);
+
+    const results = directory.filter(item => {
+
+        const categoryMatch =
+            activeCategory === "all" ||
+            item.category === activeCategory;
+
+        const haystack = [
+            item.name,
+            item.description,
+            item.category,
+            item.keywords
+        ].join(" ").toLowerCase();
+
+        const searchMatch = words.every(
+            word => haystack.includes(word)
+        );
+
+        return categoryMatch && searchMatch;
+    });
+
+    $("directoryGrid").replaceChildren();
+
+    results.forEach(item => {
+        $("directoryGrid").appendChild(
+            makeDirectoryCard(item)
+        );
+    });
+
+    $("directoryCount").textContent =
+        "Showing " + results.length +
+        " of " + directory.length + " resources";
+
+    $("noResults").hidden = results.length !== 0;
+}
+
+function renderFavorites() {
+
+    $("favoritesGrid").replaceChildren();
+
+    const savedItems = directory.filter(item =>
+        favorites.includes(item.id)
+    );
+
+    savedItems.forEach(item => {
+        $("favoritesGrid").appendChild(
+            makeDirectoryCard(item)
+        );
+    });
+
+    $("favoritesEmpty").hidden =
+        savedItems.length > 0;
+
+    $("clearFavorites").disabled =
+        savedItems.length === 0;
+}
+
+function selectCategory(category) {
+
+    activeCategory = category;
+
+    document.querySelectorAll(".filter-btn").forEach(button => {
+
+        const selected =
+            button.dataset.category === category;
+
+        button.classList.toggle("active", selected);
+
+        button.setAttribute(
+            "aria-pressed",
+            String(selected)
+        );
+    });
+
+    renderDirectory();
+}
+
+document.querySelectorAll(".filter-btn").forEach(button => {
+
+    button.addEventListener("click", () => {
+        selectCategory(button.dataset.category);
+    });
+});
+
+$("directorySearch").addEventListener(
+    "input",
+    renderDirectory
+);
+
+$("clearFavorites").addEventListener("click", () => {
+
+    if (!confirm("Remove all saved favorites?")) return;
+
+    favorites = [];
+
+    saveFavorites();
+
+    renderDirectory();
+    renderFavorites();
+
+    showToast("Your favorites have been cleared.");
+});
+
+selectCategory("all");
+renderFavorites();
+
+/* =========================================
+   CONNECTED WEBSITE NETWORK
+========================================= */
+
+const network = [
+
+    [
+        "📍",
+        "GPS0.com",
+        "Free GPS utilities and location-sharing resources.",
+        "https://GPS0.com"
+    ],
+
+    [
+        "🕒",
+        "ArriveTime.com",
+        "Explore arrival-time and travel coordination tools.",
+        "https://ArriveTime.com"
+    ],
+
+    [
+        "🧭",
+        "4ETA.com",
+        "Estimated arrival-time and navigation resources.",
+        "https://4ETA.com"
+    ],
+
+    [
+        "⛽",
+        "GasLocate.com",
+        "Explore nearby gas stations and fueling resources.",
+        "https://GasLocate.com"
+    ],
+
+    [
+        "💎",
+        "My90210.com",
+        "Your online gateway to Beverly Hills.",
+        "https://My90210.com"
+    ],
+
+    [
+        "🔑",
+        "KeyToOC.com",
+        "Discover Orange County destinations and resources.",
+        "https://KeyToOC.com"
+    ],
+
+    [
+        "🌴",
+        "OcMix.com",
+        "Orange County lifestyle and entertainment.",
+        "https://OcMix.com"
+    ],
+
+    [
+        "🎰",
+        "0VEGAS.com",
+        "Discover free experiences in Las Vegas.",
+        "https://0VEGAS.com"
+    ],
+
+    [
+        "🅿️",
+        "ParkLV.com",
+        "Explore Las Vegas parking resources.",
+        "https://ParkLV.com"
+    ],
+
+    [
+        "🎧",
+        "BeverlyHillsFM.com",
+        "Explore Beverly Hills media and entertainment.",
+        "https://BeverlyHillsFM.com"
+    ],
+
+    [
+        "⚖️",
+        "uDocket.com",
+        "Explore legal information and directory resources.",
+        "https://uDocket.com"
+    ],
+
+    [
+        "🤝",
+        "MrClubs.com",
+        "Discover clubs and community connections.",
+        "https://MrClubs.com"
+    ],
+
+    [
+        "🍔",
+        "uTakeout.com",
+        "Explore takeout dining resources.",
+        "https://uTakeout.com"
+    ],
+
+    [
+        "⛳",
+        "GolfMixer.com",
+        "Explore golf and community resources.",
+        "https://GolfMixer.com"
+    ],
+
+    [
+        "🎳",
+        "BowlStrike.com",
+        "Discover bowling resources and entertainment.",
+        "https://BowlStrike.com"
+    ],
+
+    [
+        "🌐",
+        "Cab0.com",
+        "Explore our connected transportation platform.",
+        "https://Cab0.com"
+    ]
+
+];
+
+network.forEach(item => {
+
+    const card = createElement(
+        "article",
+        "card network-card"
+    );
+
+    card.append(
+        createElement("span", "card-icon", item[0]),
+        createElement("h3", "", item[1]),
+        createElement("p", "", item[2]),
+        externalLink(item[3], "Explore Website ↗")
+    );
+
+    $("networkGrid").appendChild(card);
+});
+
+/* =========================================
+   WEB SEARCH AND AI GATEWAY
+========================================= */
+
+function openExternal(url) {
+    window.open(
+        url,
+        "_blank",
+        "noopener,noreferrer"
+    );
+}
+
+$("searchForm").addEventListener("submit", event => {
+
+    event.preventDefault();
+
+    const query = $("mainSearch").value.trim();
+
+    if (!query) return;
+
+    openExternal(
+        "https://www.google.com/search?q=" +
+        encodeURIComponent(query + " Los Angeles")
+    );
+});
+
+document.querySelectorAll("[data-search]").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        const query = $("mainSearch").value.trim();
+
+        const type = button.dataset.search;
+
+        if (type === "directory") {
+
+            $("directorySearch").value = query;
+
+            selectCategory("all");
+
+            $("directory").scrollIntoView({
+                behavior: "smooth"
             });
 
-            document.querySelectorAll('.tool-card').forEach(card => {
-                if (category === 'all' || card.getAttribute('data-category') === category) {
-                    card.classList.remove('hidden-directory-card');
+            return;
+        }
+
+        if (type === "chatgpt") {
+
+            openExternal(
+                query
+                    ? "https://chatgpt.com/?q=" +
+                      encodeURIComponent(query)
+                    : "https://chatgpt.com/"
+            );
+
+            return;
+        }
+
+        if (type === "perplexity") {
+
+            openExternal(
+                query
+                    ? "https://www.perplexity.ai/search?q=" +
+                      encodeURIComponent(query)
+                    : "https://www.perplexity.ai/"
+            );
+
+            return;
+        }
+
+        if (type === "gemini") {
+
+            openExternal("https://gemini.google.com/");
+
+            if (query) {
+
+                if (navigator.clipboard) {
+
+                    navigator.clipboard.writeText(query)
+                        .then(() => {
+                            showToast(
+                                "Question copied. Paste it into Gemini."
+                            );
+                        })
+                        .catch(() => {
+                            showToast(
+                                "Gemini opened. Enter your question there."
+                            );
+                        });
+
                 } else {
-                    card.classList.add('hidden-directory-card');
+
+                    showToast(
+                        "Gemini opened. Enter your question there."
+                    );
                 }
-            });
-            
-            const searchInput = document.getElementById('directorySearch');
-            if (searchInput) searchInput.value = '';
-        }
-
-        // --- SEARCH BAR LOGIC ---
-        const searchInput = document.getElementById('directorySearch');
-        if (searchInput) {
-            searchInput.addEventListener('input', (e) => {
-                const searchTerm = e.target.value.toLowerCase();
-                
-                if (searchTerm.length > 0) {
-                     ['all', 'sports', 'tickets', 'dining', 'entertainment', 'general'].forEach(btn => {
-                        const el = document.getElementById(`btn-${btn}`);
-                        if (el) el.className = "bg-slate-900 border border-slate-800 text-slate-300 hover:bg-slate-800 px-3 py-1.5 rounded-lg font-medium transition-colors";
-                     });
-                }
-
-                document.querySelectorAll('.tool-card').forEach(card => {
-                    const keywords = card.getAttribute('data-keywords').toLowerCase();
-                    const title = card.querySelector('h3').textContent.toLowerCase();
-                    if (keywords.includes(searchTerm) || title.includes(searchTerm)) {
-                        card.classList.remove('hidden-directory-card');
-                    } else {
-                        card.classList.add('hidden-directory-card');
-                    }
-                });
-            });
-        }
-
-        // --- SEARCH FORM ---
-        const searchForm = document.getElementById('internetSearchForm');
-        if (searchForm) {
-            searchForm.addEventListener('submit', (e) => {
-                e.preventDefault();
-                const btn = document.getElementById('searchBtn');
-                const originalText = btn.innerHTML;
-                btn.innerHTML = '<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i> Searching...';
-                if (window.lucide) lucide.createIcons();
-                
-                setTimeout(() => {
-                    btn.innerHTML = originalText;
-                    if (window.lucide) lucide.createIcons();
-                }, 800);
-            });
-        }
-
-        // --- ADMIN MODAL LOGIC ---
-        function openAdminModal() {
-            document.getElementById('adminModal').classList.remove('hidden');
-            document.getElementById('adminPassword').focus();
-            fetchGlobalLogs();
-        }
-
-        function closeAdminModal() {
-            document.getElementById('adminModal').classList.add('hidden');
-            logoutAdmin();
-        }
-
-        function authenticateAdmin() {
-            const pass = document.getElementById('adminPassword').value;
-            const errorMsg = document.getElementById('adminError');
-            
-            if (pass === 'la405') {
-                errorMsg.classList.add('hidden');
-                document.getElementById('adminLoginForm').classList.add('hidden');
-                document.getElementById('adminDashboard').classList.remove('hidden');
-                fetchGlobalLogs();
-            } else {
-                errorMsg.classList.remove('hidden');
             }
         }
+    });
+});
 
-        function logoutAdmin() {
-            document.getElementById('adminPassword').value = '';
-            document.getElementById('adminError').classList.add('hidden');
-            document.getElementById('adminDashboard').classList.add('hidden');
-            document.getElementById('adminLoginForm').classList.remove('hidden');
+/* =========================================
+   WEBSITE SHARING
+========================================= */
+
+async function shareWebsite() {
+
+    const shareData = {
+        title: "4O5.com — Southern California Connected",
+        text: "Discover Los Angeles traffic, news, weather, entertainment and technology.",
+        url: "https://4O5.com/"
+    };
+
+    if (navigator.share) {
+
+        try {
+
+            await navigator.share(shareData);
+
+            return;
+
+        } catch (error) {
+
+            if (error.name === "AbortError") return;
         }
-        
-        document.getElementById('adminPassword')?.addEventListener('keypress', function (e) {
-            if (e.key === 'Enter') {
-                authenticateAdmin();
-            }
-        });
-    </script>
+    }
+
+    try {
+
+        await navigator.clipboard.writeText(
+            shareData.url
+        );
+
+        showToast("4O5.com link copied. Share it with your friends!");
+
+    } catch (error) {
+
+        window.prompt(
+            "Copy this link to share 4O5.com:",
+            shareData.url
+        );
+    }
+}
+
+$("shareButton").addEventListener("click", shareWebsite);
+
+$("footerShare").addEventListener("click", shareWebsite);
+
+/* =========================================
+   BACK TO TOP
+========================================= */
+
+$("backTop").addEventListener("click", () => {
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+});
+
+/* =========================================
+   AUTOMATIC COPYRIGHT YEAR
+========================================= */
+
+$("copyrightYear").textContent =
+    new Date().getFullYear();
+
+</script>
+
 </body>
 </html>
